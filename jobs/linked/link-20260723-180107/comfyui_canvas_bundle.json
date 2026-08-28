@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "kind": "codex_comfyui_gateway_link",
+  "project": {
+    "name": "demo_short_drama_engine",
+    "aspect_ratio": "9:16",
+    "style": "realistic"
+  },
+  "comfyui": {
+    "enabled": true,
+    "base_url": "http://127.0.0.1:8188",
+    "client_id": "demo_short_drama_engine",
+    "submit_path": "/prompt"
+  },
+  "model_gateway": {
+    "base_url": "https://llm-api.net/v1",
+    "api_key_env": "N1N_API_KEY"
+  },
+  "nodes": [
+    {
+      "id": "codex_dialogue",
+      "type": "CodexDialogue",
+      "label": "Codex 对话入口",
+      "note": "用户在 Codex 里改剧本、台词、角色和镜头。"
+    },
+    {
+      "id": "shot:s02",
+      "type": "ShotState",
+      "label": "镜头 s02",
+      "scene": "街边夜景",
+      "action": "对视停顿",
+      "emotion": "紧张",
+      "characters": [
+        "hero_01",
+        "hero_02"
+      ]
+    },
+    {
+      "id": "comfy:ep01_s02_keyframe",
+      "type": "ComfyUICanvas",
+      "label": "ComfyUI 画布: ep01_s02_keyframe",
+      "stage": "keyframe",
+      "workflow": {
+        "template_name": "text_to_image",
+        "kind": "image",
+        "description": "ComfyUI template for character or scene images.",
+        "bindings": {
+          "prompt": "realistic, 街边夜景, 女主, 男主, 对视停顿, 紧张",
+          "negative_prompt": "low quality, blurry, deformed, extra limbs, bad anatomy",
+          "seed": "ep01_s02_keyframe",
+          "width": 1024,
+          "height": 1536,
+          "asset_target": "assets/keyframes/ep01_s02_keyframe.jpg"
+        },
+        "nodes": [
+          {
+            "id": "load_checkpoint",
+            "type": "Load Checkpoint",
+            "inputs": {
+              "ckpt_name": "n1n-gpt-image"
+            }
+          },
+          {
+            "id": "text_encode",
+            "type": "CLIP Text Encode",
+            "inputs": {
+              "text": "realistic, 街边夜景, 女主, 男主, 对视停顿, 紧张"
+            }
+          },
+          {
+            "id": "negative_encode",
+            "type": "CLIP Text Encode",
+            "inputs": {
+              "text": "low quality, blurry, deformed, extra limbs, bad anatomy"
+            }
+          },
+          {
+            "id": "save_image",
+            "type": "Save Image",
+            "inputs": {
+              "filename_prefix": "assets/keyframes/ep01_s02_keyframe.jpg"
+            }
+          }
+        ],
+        "meta": {
+          "job_id": "ep01_s02_keyframe",
+          "template": "text_to_image",
+          "provider": "model_gateway",
+          "model_profile": "cheap-test",
+          "model": "gpt-image-2-c",
+          "request_style": "images_generations",
+          "endpoint": "/images/generations",
+          "result_endpoint": null,
+          "generation_options": {
+            "n": 1,
+            "quality": "low",
+            "format": "jpeg"
+          }
+        }
+      }
+    },
+    {
+      "id": "gateway:ep01_s02_keyframe",
+      "type": "GatewayModelRequest",
+      "label": "中转站模型: gpt-image-2-c",
+      "model_profile": "cheap-test",
+      "model": "gpt-image-2-c",
+      "endpoint": "/images/generations",
+      "preview": {
+        "url": "https://llm-api.net/v1/images/generations",
+        "method": "POST",
+        "api_key_env": "N1N_API_KEY",
+        "payload": {
+          "model": "gpt-image-2-c",
+          "prompt": "realistic, 街边夜景, 女主, 男主, 对视停顿, 紧张",
+          "size": "1024x1024",
+          "n": 1,
+          "quality": "low",
+          "format": "jpeg"
+        }
+      }
+    },
+    {
+      "id": "asset:ep01_s02_keyframe",
+      "type": "AssetTarget",
+      "label": "assets/keyframes/ep01_s02_keyframe.jpg",
+      "output_type": "image"
+    }
+  ],
+  "edges": [
+    {
+      "from": "codex_dialogue",
+      "to": "shot:s02",
+      "label": "整理成镜头状态"
+    },
+    {
+      "from": "shot:s02",
+      "to": "comfy:ep01_s02_keyframe",
+      "label": "可视化流程"
+    },
+    {
+      "from": "comfy:ep01_s02_keyframe",
+      "to": "gateway:ep01_s02_keyframe",
+      "label": "同一份提示词和参数"
+    },
+    {
+      "from": "gateway:ep01_s02_keyframe",
+      "to": "asset:ep01_s02_keyframe",
+      "label": "生成结果保存"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "project": {
+    "name": "demo_short_drama_engine",
+    "language": "zh",
+    "aspect_ratio": "9:16",
+    "style": "realistic"
+  },
+  "jobs": [
+    {
+      "job_id": "ep01_s01",
+      "shot_id": "s01",
+      "episode": "ep01",
+      "template": "image_to_video",
+      "provider": "tbd",
+      "prompt": "realistic, 便利店门口, 女主, 低头看手机后抬头, 压抑",
+      "negative_prompt": "low quality, blurry, deformed, extra limbs, bad anatomy",
+      "output_type": "video",
+      "duration_sec": 5,
+      "characters": [
+        "hero_01"
+      ],
+      "scene": "便利店门口",
+      "action": "低头看手机后抬头",
+      "emotion": "压抑",
+      "reference_assets": [],
+      "status": "queued"
+    },
+    {
+      "job_id": "ep01_s02",
+      "shot_id": "s02",
+      "episode": "ep01",
+      "template": "image_to_video",
+      "provider": "tbd",
+      "prompt": "realistic, 街边夜景, 女主, 男主, 对视停顿, 紧张",
+      "negative_prompt": "low quality, blurry, deformed, extra limbs, bad anatomy",
+      "output_type": "video",
+      "duration_sec": 6,
+      "characters": [
+        "hero_01",
+        "hero_02"
+      ],
+      "scene": "街边夜景",
+      "action": "对视停顿",
+      "emotion": "紧张",
+      "reference_assets": [],
+      "status": "queued"
+    }
+  ],
+  "counts": {
+    "characters": 2,
+    "shots": 2,
+    "jobs": 2
+  }
+}

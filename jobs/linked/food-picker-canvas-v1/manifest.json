@@ -1,0 +1,404 @@
+{
+  "project": {
+    "name": "food_picker_tips_30s",
+    "language": "zh",
+    "aspect_ratio": "9:16",
+    "style": "暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮",
+    "model_profile": "cheap-test"
+  },
+  "jobs": [
+    {
+      "job_id": "ep01_s01_keyframe",
+      "shot_id": "s01",
+      "episode": "ep01",
+      "stage": "keyframe",
+      "template": "text_to_image",
+      "provider": "model_gateway",
+      "model_profile": "cheap-test",
+      "model": "gpt-image-2-c",
+      "request_style": "images_generations",
+      "endpoint": "/images/generations",
+      "prompt": "暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 清晨菜市场水果摊, 暖色阳光, 桌上摆满西瓜桃子葡萄, 小象讲解员, 西瓜, 小象站在西瓜筐边向镜头挥手, 字幕弹出“挑食物三步”, 轻快, 去市场挑食物，别只挑最大最亮的，记住这三步。",
+      "negative_prompt": "low quality, blurry, deformed, extra limbs, bad anatomy",
+      "output_type": "image",
+      "duration_sec": 5,
+      "characters": [
+        "food_guide",
+        "watermelon"
+      ],
+      "scene": "清晨菜市场水果摊, 暖色阳光, 桌上摆满西瓜桃子葡萄",
+      "action": "小象站在西瓜筐边向镜头挥手, 字幕弹出“挑食物三步”",
+      "emotion": "轻快",
+      "reference_assets": [],
+      "asset_target": "assets/keyframes/ep01_s01_keyframe.jpg",
+      "depends_on": [],
+      "status": "queued",
+      "result_endpoint": null,
+      "generation_options": {
+        "n": 1,
+        "quality": "low",
+        "format": "jpeg"
+      }
+    },
+    {
+      "job_id": "ep01_s01_video",
+      "shot_id": "s01",
+      "episode": "ep01",
+      "stage": "video",
+      "template": "image_to_video",
+      "provider": "model_gateway",
+      "model_profile": "cheap-test",
+      "model": "happyhorse-1.1-i2v",
+      "request_style": "responses",
+      "endpoint": "/responses",
+      "prompt": "暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 清晨菜市场水果摊, 暖色阳光, 桌上摆满西瓜桃子葡萄, 小象讲解员, 西瓜, 小象站在西瓜筐边向镜头挥手, 字幕弹出“挑食物三步”, 轻快, 去市场挑食物，别只挑最大最亮的，记住这三步。",
+      "negative_prompt": "low quality, blurry, deformed, extra limbs, bad anatomy",
+      "output_type": "video",
+      "duration_sec": 5,
+      "characters": [
+        "food_guide",
+        "watermelon"
+      ],
+      "scene": "清晨菜市场水果摊, 暖色阳光, 桌上摆满西瓜桃子葡萄",
+      "action": "小象站在西瓜筐边向镜头挥手, 字幕弹出“挑食物三步”",
+      "emotion": "轻快",
+      "reference_assets": [
+        "assets/keyframes/ep01_s01_keyframe.jpg"
+      ],
+      "asset_target": "assets/videos/ep01_s01_video.mp4",
+      "depends_on": [
+        "ep01_s01_keyframe"
+      ],
+      "status": "queued",
+      "result_endpoint": "/responses/{id}",
+      "generation_options": {}
+    },
+    {
+      "job_id": "ep01_s02_keyframe",
+      "shot_id": "s02",
+      "episode": "ep01",
+      "stage": "keyframe",
+      "template": "text_to_image",
+      "provider": "model_gateway",
+      "model_profile": "cheap-test",
+      "model": "gpt-image-2-c",
+      "request_style": "images_generations",
+      "endpoint": "/images/generations",
+      "prompt": "暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 水果摊特写, 桃子葡萄和叶菜自然摆放, 小象讲解员, 小象指向颜色自然的水果和发蔫的叶菜做对比, 认真, 第一看颜色。新鲜蔬果颜色自然、有光泽；发暗、发蔫的先放下。",
+      "negative_prompt": "low quality, blurry, deformed, extra limbs, bad anatomy",
+      "output_type": "image",
+      "duration_sec": 5,
+      "characters": [
+        "food_guide"
+      ],
+      "scene": "水果摊特写, 桃子葡萄和叶菜自然摆放",
+      "action": "小象指向颜色自然的水果和发蔫的叶菜做对比",
+      "emotion": "认真",
+      "reference_assets": [],
+      "asset_target": "assets/keyframes/ep01_s02_keyframe.jpg",
+      "depends_on": [],
+      "status": "queued",
+      "result_endpoint": null,
+      "generation_options": {
+        "n": 1,
+        "quality": "low",
+        "format": "jpeg"
+      }
+    },
+    {
+      "job_id": "ep01_s02_video",
+      "shot_id": "s02",
+      "episode": "ep01",
+      "stage": "video",
+      "template": "image_to_video",
+      "provider": "model_gateway",
+      "model_profile": "cheap-test",
+      "model": "happyhorse-1.1-i2v",
+      "request_style": "responses",
+      "endpoint": "/responses",
+      "prompt": "暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 水果摊特写, 桃子葡萄和叶菜自然摆放, 小象讲解员, 小象指向颜色自然的水果和发蔫的叶菜做对比, 认真, 第一看颜色。新鲜蔬果颜色自然、有光泽；发暗、发蔫的先放下。",
+      "negative_prompt": "low quality, blurry, deformed, extra limbs, bad anatomy",
+      "output_type": "video",
+      "duration_sec": 5,
+      "characters": [
+        "food_guide"
+      ],
+      "scene": "水果摊特写, 桃子葡萄和叶菜自然摆放",
+      "action": "小象指向颜色自然的水果和发蔫的叶菜做对比",
+      "emotion": "认真",
+      "reference_assets": [
+        "assets/keyframes/ep01_s02_keyframe.jpg"
+      ],
+      "asset_target": "assets/videos/ep01_s02_video.mp4",
+      "depends_on": [
+        "ep01_s02_keyframe"
+      ],
+      "status": "queued",
+      "result_endpoint": "/responses/{id}",
+      "generation_options": {}
+    },
+    {
+      "job_id": "ep01_s03_keyframe",
+      "shot_id": "s03",
+      "episode": "ep01",
+      "stage": "keyframe",
+      "template": "text_to_image",
+      "provider": "model_gateway",
+      "model_profile": "cheap-test",
+      "model": "gpt-image-2-c",
+      "request_style": "images_generations",
+      "endpoint": "/images/generations",
+      "prompt": "暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 摊位木桌上, 一颗叶菜和两个水果放在一起, 小象讲解员, 小象轻轻按水果, 再扶起挺直的叶菜, 讲解, 第二摸状态。叶菜要挺，水果有弹性；表皮破损、发软的别选。",
+      "negative_prompt": "low quality, blurry, deformed, extra limbs, bad anatomy",
+      "output_type": "image",
+      "duration_sec": 5,
+      "characters": [
+        "food_guide"
+      ],
+      "scene": "摊位木桌上, 一颗叶菜和两个水果放在一起",
+      "action": "小象轻轻按水果, 再扶起挺直的叶菜",
+      "emotion": "讲解",
+      "reference_assets": [],
+      "asset_target": "assets/keyframes/ep01_s03_keyframe.jpg",
+      "depends_on": [],
+      "status": "queued",
+      "result_endpoint": null,
+      "generation_options": {
+        "n": 1,
+        "quality": "low",
+        "format": "jpeg"
+      }
+    },
+    {
+      "job_id": "ep01_s03_video",
+      "shot_id": "s03",
+      "episode": "ep01",
+      "stage": "video",
+      "template": "image_to_video",
+      "provider": "model_gateway",
+      "model_profile": "cheap-test",
+      "model": "happyhorse-1.1-i2v",
+      "request_style": "responses",
+      "endpoint": "/responses",
+      "prompt": "暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 摊位木桌上, 一颗叶菜和两个水果放在一起, 小象讲解员, 小象轻轻按水果, 再扶起挺直的叶菜, 讲解, 第二摸状态。叶菜要挺，水果有弹性；表皮破损、发软的别选。",
+      "negative_prompt": "low quality, blurry, deformed, extra limbs, bad anatomy",
+      "output_type": "video",
+      "duration_sec": 5,
+      "characters": [
+        "food_guide"
+      ],
+      "scene": "摊位木桌上, 一颗叶菜和两个水果放在一起",
+      "action": "小象轻轻按水果, 再扶起挺直的叶菜",
+      "emotion": "讲解",
+      "reference_assets": [
+        "assets/keyframes/ep01_s03_keyframe.jpg"
+      ],
+      "asset_target": "assets/videos/ep01_s03_video.mp4",
+      "depends_on": [
+        "ep01_s03_keyframe"
+      ],
+      "status": "queued",
+      "result_endpoint": "/responses/{id}",
+      "generation_options": {}
+    },
+    {
+      "job_id": "ep01_s04_keyframe",
+      "shot_id": "s04",
+      "episode": "ep01",
+      "stage": "keyframe",
+      "template": "text_to_image",
+      "provider": "model_gateway",
+      "model_profile": "cheap-test",
+      "model": "gpt-image-2-c",
+      "request_style": "images_generations",
+      "endpoint": "/images/generations",
+      "prompt": "暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 菜市场摊前, 小象靠近水果闻气味, 小象讲解员, 小象闻到清香点头, 闻到坏味道摇头, 机灵, 第三闻味道。正常清香最好；酸味、酒味明显，说明已经不新鲜。",
+      "negative_prompt": "low quality, blurry, deformed, extra limbs, bad anatomy",
+      "output_type": "image",
+      "duration_sec": 5,
+      "characters": [
+        "food_guide"
+      ],
+      "scene": "菜市场摊前, 小象靠近水果闻气味",
+      "action": "小象闻到清香点头, 闻到坏味道摇头",
+      "emotion": "机灵",
+      "reference_assets": [],
+      "asset_target": "assets/keyframes/ep01_s04_keyframe.jpg",
+      "depends_on": [],
+      "status": "queued",
+      "result_endpoint": null,
+      "generation_options": {
+        "n": 1,
+        "quality": "low",
+        "format": "jpeg"
+      }
+    },
+    {
+      "job_id": "ep01_s04_video",
+      "shot_id": "s04",
+      "episode": "ep01",
+      "stage": "video",
+      "template": "image_to_video",
+      "provider": "model_gateway",
+      "model_profile": "cheap-test",
+      "model": "happyhorse-1.1-i2v",
+      "request_style": "responses",
+      "endpoint": "/responses",
+      "prompt": "暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 菜市场摊前, 小象靠近水果闻气味, 小象讲解员, 小象闻到清香点头, 闻到坏味道摇头, 机灵, 第三闻味道。正常清香最好；酸味、酒味明显，说明已经不新鲜。",
+      "negative_prompt": "low quality, blurry, deformed, extra limbs, bad anatomy",
+      "output_type": "video",
+      "duration_sec": 5,
+      "characters": [
+        "food_guide"
+      ],
+      "scene": "菜市场摊前, 小象靠近水果闻气味",
+      "action": "小象闻到清香点头, 闻到坏味道摇头",
+      "emotion": "机灵",
+      "reference_assets": [
+        "assets/keyframes/ep01_s04_keyframe.jpg"
+      ],
+      "asset_target": "assets/videos/ep01_s04_video.mp4",
+      "depends_on": [
+        "ep01_s04_keyframe"
+      ],
+      "status": "queued",
+      "result_endpoint": "/responses/{id}",
+      "generation_options": {}
+    },
+    {
+      "job_id": "ep01_s05_keyframe",
+      "shot_id": "s05",
+      "episode": "ep01",
+      "stage": "keyframe",
+      "template": "text_to_image",
+      "provider": "model_gateway",
+      "model_profile": "cheap-test",
+      "model": "gpt-image-2-c",
+      "request_style": "images_generations",
+      "endpoint": "/images/generations",
+      "prompt": "暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 两个西瓜并排特写, 瓜脐和纹路清楚, 小象讲解员, 西瓜, 小象站在西瓜上, 镜头推近瓜脐和纹路, 轻拍西瓜, 活泼, 挑西瓜看纹路清晰、瓜脐小，轻拍声音清脆，通常更稳。",
+      "negative_prompt": "low quality, blurry, deformed, extra limbs, bad anatomy",
+      "output_type": "image",
+      "duration_sec": 5,
+      "characters": [
+        "food_guide",
+        "watermelon"
+      ],
+      "scene": "两个西瓜并排特写, 瓜脐和纹路清楚",
+      "action": "小象站在西瓜上, 镜头推近瓜脐和纹路, 轻拍西瓜",
+      "emotion": "活泼",
+      "reference_assets": [],
+      "asset_target": "assets/keyframes/ep01_s05_keyframe.jpg",
+      "depends_on": [],
+      "status": "queued",
+      "result_endpoint": null,
+      "generation_options": {
+        "n": 1,
+        "quality": "low",
+        "format": "jpeg"
+      }
+    },
+    {
+      "job_id": "ep01_s05_video",
+      "shot_id": "s05",
+      "episode": "ep01",
+      "stage": "video",
+      "template": "image_to_video",
+      "provider": "model_gateway",
+      "model_profile": "cheap-test",
+      "model": "happyhorse-1.1-i2v",
+      "request_style": "responses",
+      "endpoint": "/responses",
+      "prompt": "暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 两个西瓜并排特写, 瓜脐和纹路清楚, 小象讲解员, 西瓜, 小象站在西瓜上, 镜头推近瓜脐和纹路, 轻拍西瓜, 活泼, 挑西瓜看纹路清晰、瓜脐小，轻拍声音清脆，通常更稳。",
+      "negative_prompt": "low quality, blurry, deformed, extra limbs, bad anatomy",
+      "output_type": "video",
+      "duration_sec": 5,
+      "characters": [
+        "food_guide",
+        "watermelon"
+      ],
+      "scene": "两个西瓜并排特写, 瓜脐和纹路清楚",
+      "action": "小象站在西瓜上, 镜头推近瓜脐和纹路, 轻拍西瓜",
+      "emotion": "活泼",
+      "reference_assets": [
+        "assets/keyframes/ep01_s05_keyframe.jpg"
+      ],
+      "asset_target": "assets/videos/ep01_s05_video.mp4",
+      "depends_on": [
+        "ep01_s05_keyframe"
+      ],
+      "status": "queued",
+      "result_endpoint": "/responses/{id}",
+      "generation_options": {}
+    },
+    {
+      "job_id": "ep01_s06_keyframe",
+      "shot_id": "s06",
+      "episode": "ep01",
+      "stage": "keyframe",
+      "template": "text_to_image",
+      "provider": "model_gateway",
+      "model_profile": "cheap-test",
+      "model": "gpt-image-2-c",
+      "request_style": "images_generations",
+      "endpoint": "/images/generations",
+      "prompt": "暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 收尾镜头, 小象把少量新鲜食物放进购物篮, 小象讲解员, 小象举起购物篮, 屏幕出现总结字幕“看颜色 摸状态 闻味道”, 温暖, 买肉鱼也一样，先看色泽再闻气味，别被灯光骗。最后按当天饭量买，少囤一点，更新鲜，也更省钱。",
+      "negative_prompt": "low quality, blurry, deformed, extra limbs, bad anatomy",
+      "output_type": "image",
+      "duration_sec": 5,
+      "characters": [
+        "food_guide"
+      ],
+      "scene": "收尾镜头, 小象把少量新鲜食物放进购物篮",
+      "action": "小象举起购物篮, 屏幕出现总结字幕“看颜色 摸状态 闻味道”",
+      "emotion": "温暖",
+      "reference_assets": [],
+      "asset_target": "assets/keyframes/ep01_s06_keyframe.jpg",
+      "depends_on": [],
+      "status": "queued",
+      "result_endpoint": null,
+      "generation_options": {
+        "n": 1,
+        "quality": "low",
+        "format": "jpeg"
+      }
+    },
+    {
+      "job_id": "ep01_s06_video",
+      "shot_id": "s06",
+      "episode": "ep01",
+      "stage": "video",
+      "template": "image_to_video",
+      "provider": "model_gateway",
+      "model_profile": "cheap-test",
+      "model": "happyhorse-1.1-i2v",
+      "request_style": "responses",
+      "endpoint": "/responses",
+      "prompt": "暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 收尾镜头, 小象把少量新鲜食物放进购物篮, 小象讲解员, 小象举起购物篮, 屏幕出现总结字幕“看颜色 摸状态 闻味道”, 温暖, 买肉鱼也一样，先看色泽再闻气味，别被灯光骗。最后按当天饭量买，少囤一点，更新鲜，也更省钱。",
+      "negative_prompt": "low quality, blurry, deformed, extra limbs, bad anatomy",
+      "output_type": "video",
+      "duration_sec": 5,
+      "characters": [
+        "food_guide"
+      ],
+      "scene": "收尾镜头, 小象把少量新鲜食物放进购物篮",
+      "action": "小象举起购物篮, 屏幕出现总结字幕“看颜色 摸状态 闻味道”",
+      "emotion": "温暖",
+      "reference_assets": [
+        "assets/keyframes/ep01_s06_keyframe.jpg"
+      ],
+      "asset_target": "assets/videos/ep01_s06_video.mp4",
+      "depends_on": [
+        "ep01_s06_keyframe"
+      ],
+      "status": "queued",
+      "result_endpoint": "/responses/{id}",
+      "generation_options": {}
+    }
+  ],
+  "counts": {
+    "characters": 2,
+    "shots": 6,
+    "jobs": 12
+  }
+}

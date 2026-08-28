@@ -1,0 +1,24 @@
+{
+  "status": "ok",
+  "jobs_total": 1,
+  "jobs_completed": 1,
+  "records": [
+    {
+      "job_id": "ep01_s01_keyframe",
+      "stage": "keyframe",
+      "status": "succeeded",
+      "remote_id": "placeholder:ep01_s01_keyframe",
+      "asset_target": "assets/keyframes/ep01_s01_keyframe.jpg",
+      "saved_assets": [],
+      "adapter_result": {
+        "job_id": "ep01_s01_keyframe",
+        "status": "succeeded",
+        "assets": [],
+        "raw": {
+          "remote_id": "placeholder:ep01_s01_keyframe"
+        },
+        "remote_id": null
+      }
+    }
+  ]
+}

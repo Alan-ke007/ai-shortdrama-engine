@@ -1,0 +1,32 @@
+{
+  "job_id": "ep01_s02_video",
+  "shot_id": "s02",
+  "episode": "ep01",
+  "stage": "video",
+  "template": "image_to_video",
+  "provider": "model_gateway",
+  "model_profile": "cheap-test",
+  "model": "happyhorse-1.1-i2v",
+  "request_style": "responses",
+  "endpoint": "/responses",
+  "prompt": "暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 水果摊特写, 桃子葡萄和叶菜自然摆放, 小象讲解员, 小象指向颜色自然的水果和发蔫的叶菜做对比, 认真, 第一看颜色。新鲜蔬果颜色自然、有光泽；发暗、发蔫的先放下。",
+  "negative_prompt": "low quality, blurry, deformed, extra limbs, bad anatomy",
+  "output_type": "video",
+  "duration_sec": 5,
+  "characters": [
+    "food_guide"
+  ],
+  "scene": "水果摊特写, 桃子葡萄和叶菜自然摆放",
+  "action": "小象指向颜色自然的水果和发蔫的叶菜做对比",
+  "emotion": "认真",
+  "reference_assets": [
+    "assets/keyframes/ep01_s02_keyframe.jpg"
+  ],
+  "asset_target": "assets/videos/ep01_s02_video.mp4",
+  "depends_on": [
+    "ep01_s02_keyframe"
+  ],
+  "status": "queued",
+  "result_endpoint": "/responses/{id}",
+  "generation_options": {}
+}

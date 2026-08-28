@@ -1,0 +1,336 @@
+[
+  {
+    "job_id": "ep01_s01_keyframe",
+    "url": "https://llm-api.net/v1/responses",
+    "method": "POST",
+    "api_key_env": "N1N_API_KEY",
+    "payload": {
+      "model": "gpt-image-2-c",
+      "input": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "realistic, 便利店门口, 女主, 低头看手机后抬头, 压抑"
+            }
+          ]
+        }
+      ],
+      "metadata": {
+        "job_id": "ep01_s01_keyframe",
+        "template": "text_to_image",
+        "asset_target": "assets/keyframes/ep01_s01_keyframe.png"
+      },
+      "extra": {
+        "negative_prompt": "low quality, blurry, deformed, extra limbs, bad anatomy",
+        "inputs": {
+          "prompt": "realistic, 便利店门口, 女主, 低头看手机后抬头, 压抑",
+          "negative_prompt": "low quality, blurry, deformed, extra limbs, bad anatomy",
+          "seed": "ep01_s01_keyframe",
+          "width": 1024,
+          "height": 1536,
+          "asset_target": "assets/keyframes/ep01_s01_keyframe.png"
+        },
+        "workflow": {
+          "template_name": "text_to_image",
+          "kind": "image",
+          "description": "ComfyUI template for character or scene images.",
+          "bindings": {
+            "prompt": "realistic, 便利店门口, 女主, 低头看手机后抬头, 压抑",
+            "negative_prompt": "low quality, blurry, deformed, extra limbs, bad anatomy",
+            "seed": "ep01_s01_keyframe",
+            "width": 1024,
+            "height": 1536,
+            "asset_target": "assets/keyframes/ep01_s01_keyframe.png"
+          },
+          "nodes": [
+            {
+              "id": "load_checkpoint",
+              "type": "Load Checkpoint",
+              "inputs": {
+                "ckpt_name": "cheap-test"
+              }
+            },
+            {
+              "id": "text_encode",
+              "type": "CLIP Text Encode",
+              "inputs": {
+                "text": "realistic, 便利店门口, 女主, 低头看手机后抬头, 压抑"
+              }
+            },
+            {
+              "id": "negative_encode",
+              "type": "CLIP Text Encode",
+              "inputs": {
+                "text": "low quality, blurry, deformed, extra limbs, bad anatomy"
+              }
+            },
+            {
+              "id": "save_image",
+              "type": "Save Image",
+              "inputs": {
+                "filename_prefix": "assets/keyframes/ep01_s01_keyframe.png"
+              }
+            }
+          ],
+          "meta": {
+            "job_id": "ep01_s01_keyframe",
+            "template": "text_to_image",
+            "provider": "model_gateway",
+            "model_profile": "cheap-test",
+            "model": "gpt-image-2-c",
+            "request_style": "responses",
+            "endpoint": "/responses"
+          }
+        }
+      }
+    }
+  },
+  {
+    "job_id": "ep01_s01_video",
+    "url": "https://llm-api.net/v1/responses",
+    "method": "POST",
+    "api_key_env": "N1N_API_KEY",
+    "payload": {
+      "model": "happyhorse-1.1-i2v",
+      "input": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "realistic, 便利店门口, 女主, 低头看手机后抬头, 压抑"
+            }
+          ]
+        }
+      ],
+      "metadata": {
+        "job_id": "ep01_s01_video",
+        "template": "image_to_video",
+        "asset_target": "assets/videos/ep01_s01_video.mp4"
+      },
+      "extra": {
+        "negative_prompt": "low quality, blurry, deformed, extra limbs, bad anatomy",
+        "inputs": {
+          "input_image": "assets/keyframes/ep01_s01_keyframe.png",
+          "motion_prompt": "realistic, 便利店门口, 女主, 低头看手机后抬头, 压抑",
+          "duration_sec": 5,
+          "seed": "ep01_s01_video",
+          "asset_target": "assets/videos/ep01_s01_video.mp4"
+        },
+        "workflow": {
+          "template_name": "image_to_video",
+          "kind": "video",
+          "description": "ComfyUI template for turning a keyframe into a video request bundle.",
+          "bindings": {
+            "input_image": "assets/keyframes/ep01_s01_keyframe.png",
+            "motion_prompt": "realistic, 便利店门口, 女主, 低头看手机后抬头, 压抑",
+            "duration_sec": 5,
+            "seed": "ep01_s01_video",
+            "asset_target": "assets/videos/ep01_s01_video.mp4"
+          },
+          "nodes": [
+            {
+              "id": "load_image",
+              "type": "Load Image",
+              "inputs": {
+                "image": "assets/keyframes/ep01_s01_keyframe.png"
+              }
+            },
+            {
+              "id": "motion_prompt",
+              "type": "Prompt Builder",
+              "inputs": {
+                "text": "realistic, 便利店门口, 女主, 低头看手机后抬头, 压抑"
+              }
+            },
+            {
+              "id": "save_video",
+              "type": "Save Video",
+              "inputs": {
+                "filename": "assets/videos/ep01_s01_video.mp4"
+              }
+            }
+          ],
+          "meta": {
+            "job_id": "ep01_s01_video",
+            "template": "image_to_video",
+            "provider": "model_gateway",
+            "model_profile": "cheap-test",
+            "model": "happyhorse-1.1-i2v",
+            "request_style": "responses",
+            "endpoint": "/responses"
+          }
+        }
+      }
+    }
+  },
+  {
+    "job_id": "ep01_s02_keyframe",
+    "url": "https://llm-api.net/v1/responses",
+    "method": "POST",
+    "api_key_env": "N1N_API_KEY",
+    "payload": {
+      "model": "gpt-image-2-c",
+      "input": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "realistic, 街边夜景, 女主, 男主, 对视停顿, 紧张"
+            }
+          ]
+        }
+      ],
+      "metadata": {
+        "job_id": "ep01_s02_keyframe",
+        "template": "text_to_image",
+        "asset_target": "assets/keyframes/ep01_s02_keyframe.png"
+      },
+      "extra": {
+        "negative_prompt": "low quality, blurry, deformed, extra limbs, bad anatomy",
+        "inputs": {
+          "prompt": "realistic, 街边夜景, 女主, 男主, 对视停顿, 紧张",
+          "negative_prompt": "low quality, blurry, deformed, extra limbs, bad anatomy",
+          "seed": "ep01_s02_keyframe",
+          "width": 1024,
+          "height": 1536,
+          "asset_target": "assets/keyframes/ep01_s02_keyframe.png"
+        },
+        "workflow": {
+          "template_name": "text_to_image",
+          "kind": "image",
+          "description": "ComfyUI template for character or scene images.",
+          "bindings": {
+            "prompt": "realistic, 街边夜景, 女主, 男主, 对视停顿, 紧张",
+            "negative_prompt": "low quality, blurry, deformed, extra limbs, bad anatomy",
+            "seed": "ep01_s02_keyframe",
+            "width": 1024,
+            "height": 1536,
+            "asset_target": "assets/keyframes/ep01_s02_keyframe.png"
+          },
+          "nodes": [
+            {
+              "id": "load_checkpoint",
+              "type": "Load Checkpoint",
+              "inputs": {
+                "ckpt_name": "cheap-test"
+              }
+            },
+            {
+              "id": "text_encode",
+              "type": "CLIP Text Encode",
+              "inputs": {
+                "text": "realistic, 街边夜景, 女主, 男主, 对视停顿, 紧张"
+              }
+            },
+            {
+              "id": "negative_encode",
+              "type": "CLIP Text Encode",
+              "inputs": {
+                "text": "low quality, blurry, deformed, extra limbs, bad anatomy"
+              }
+            },
+            {
+              "id": "save_image",
+              "type": "Save Image",
+              "inputs": {
+                "filename_prefix": "assets/keyframes/ep01_s02_keyframe.png"
+              }
+            }
+          ],
+          "meta": {
+            "job_id": "ep01_s02_keyframe",
+            "template": "text_to_image",
+            "provider": "model_gateway",
+            "model_profile": "cheap-test",
+            "model": "gpt-image-2-c",
+            "request_style": "responses",
+            "endpoint": "/responses"
+          }
+        }
+      }
+    }
+  },
+  {
+    "job_id": "ep01_s02_video",
+    "url": "https://llm-api.net/v1/responses",
+    "method": "POST",
+    "api_key_env": "N1N_API_KEY",
+    "payload": {
+      "model": "happyhorse-1.1-i2v",
+      "input": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "realistic, 街边夜景, 女主, 男主, 对视停顿, 紧张"
+            }
+          ]
+        }
+      ],
+      "metadata": {
+        "job_id": "ep01_s02_video",
+        "template": "image_to_video",
+        "asset_target": "assets/videos/ep01_s02_video.mp4"
+      },
+      "extra": {
+        "negative_prompt": "low quality, blurry, deformed, extra limbs, bad anatomy",
+        "inputs": {
+          "input_image": "assets/keyframes/ep01_s02_keyframe.png",
+          "motion_prompt": "realistic, 街边夜景, 女主, 男主, 对视停顿, 紧张",
+          "duration_sec": 6,
+          "seed": "ep01_s02_video",
+          "asset_target": "assets/videos/ep01_s02_video.mp4"
+        },
+        "workflow": {
+          "template_name": "image_to_video",
+          "kind": "video",
+          "description": "ComfyUI template for turning a keyframe into a video request bundle.",
+          "bindings": {
+            "input_image": "assets/keyframes/ep01_s02_keyframe.png",
+            "motion_prompt": "realistic, 街边夜景, 女主, 男主, 对视停顿, 紧张",
+            "duration_sec": 6,
+            "seed": "ep01_s02_video",
+            "asset_target": "assets/videos/ep01_s02_video.mp4"
+          },
+          "nodes": [
+            {
+              "id": "load_image",
+              "type": "Load Image",
+              "inputs": {
+                "image": "assets/keyframes/ep01_s02_keyframe.png"
+              }
+            },
+            {
+              "id": "motion_prompt",
+              "type": "Prompt Builder",
+              "inputs": {
+                "text": "realistic, 街边夜景, 女主, 男主, 对视停顿, 紧张"
+              }
+            },
+            {
+              "id": "save_video",
+              "type": "Save Video",
+              "inputs": {
+                "filename": "assets/videos/ep01_s02_video.mp4"
+              }
+            }
+          ],
+          "meta": {
+            "job_id": "ep01_s02_video",
+            "template": "image_to_video",
+            "provider": "model_gateway",
+            "model_profile": "cheap-test",
+            "model": "happyhorse-1.1-i2v",
+            "request_style": "responses",
+            "endpoint": "/responses"
+          }
+        }
+      }
+    }
+  }
+]

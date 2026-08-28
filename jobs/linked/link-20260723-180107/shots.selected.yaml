@@ -1,0 +1,13 @@
+- id: s02
+  episode: ep01
+  scene: 街边夜景
+  characters:
+    - hero_01
+    - hero_02
+  duration_sec: 6
+  action: 对视停顿
+  emotion: 紧张
+  shot_type: medium_shot
+  output_type: video
+  model_profile: n1n-gpt-image
+  reference_assets: []

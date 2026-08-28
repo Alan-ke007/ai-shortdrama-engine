@@ -1,0 +1,32 @@
+{
+  "job_id": "ep01_s01_video",
+  "shot_id": "s01",
+  "episode": "ep01",
+  "stage": "video",
+  "template": "image_to_video",
+  "provider": "model_gateway",
+  "model_profile": "cheap-test",
+  "model": "happyhorse-1.1-i2v",
+  "request_style": "responses",
+  "endpoint": "/responses",
+  "prompt": "realistic, 便利店门口, 女主, 低头看手机后抬头, 压抑",
+  "negative_prompt": "low quality, blurry, deformed, extra limbs, bad anatomy",
+  "output_type": "video",
+  "duration_sec": 5,
+  "characters": [
+    "hero_01"
+  ],
+  "scene": "便利店门口",
+  "action": "低头看手机后抬头",
+  "emotion": "压抑",
+  "reference_assets": [
+    "assets/keyframes/ep01_s01_keyframe.jpg"
+  ],
+  "asset_target": "assets/videos/ep01_s01_video.mp4",
+  "depends_on": [
+    "ep01_s01_keyframe"
+  ],
+  "status": "queued",
+  "result_endpoint": "/responses/{id}",
+  "generation_options": {}
+}

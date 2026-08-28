@@ -1,0 +1,18 @@
+[
+  {
+    "job_id": "ep01_s01_keyframe",
+    "url": "https://llm-api.net/v1/images/generations",
+    "method": "POST",
+    "api_key_env": "N1N_API_KEY",
+    "payload": {
+      "model": "gpt-image-2-c",
+      "prompt": "realistic, 便利店门口, 女主, 低头看手机后抬头, 压抑",
+      "size": "1024x1024",
+      "metadata": {
+        "job_id": "ep01_s01_keyframe",
+        "template": "text_to_image",
+        "asset_target": "assets/keyframes/ep01_s01_keyframe.png"
+      }
+    }
+  }
+]

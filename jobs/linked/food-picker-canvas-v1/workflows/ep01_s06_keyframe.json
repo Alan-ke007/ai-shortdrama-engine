@@ -1,0 +1,58 @@
+{
+  "template_name": "text_to_image",
+  "kind": "image",
+  "description": "ComfyUI template for character or scene images.",
+  "bindings": {
+    "prompt": "暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 收尾镜头, 小象把少量新鲜食物放进购物篮, 小象讲解员, 小象举起购物篮, 屏幕出现总结字幕“看颜色 摸状态 闻味道”, 温暖, 买肉鱼也一样，先看色泽再闻气味，别被灯光骗。最后按当天饭量买，少囤一点，更新鲜，也更省钱。",
+    "negative_prompt": "low quality, blurry, deformed, extra limbs, bad anatomy",
+    "seed": "ep01_s06_keyframe",
+    "width": 1024,
+    "height": 1536,
+    "asset_target": "assets/keyframes/ep01_s06_keyframe.jpg"
+  },
+  "nodes": [
+    {
+      "id": "load_checkpoint",
+      "type": "Load Checkpoint",
+      "inputs": {
+        "ckpt_name": "cheap-test"
+      }
+    },
+    {
+      "id": "text_encode",
+      "type": "CLIP Text Encode",
+      "inputs": {
+        "text": "暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 收尾镜头, 小象把少量新鲜食物放进购物篮, 小象讲解员, 小象举起购物篮, 屏幕出现总结字幕“看颜色 摸状态 闻味道”, 温暖, 买肉鱼也一样，先看色泽再闻气味，别被灯光骗。最后按当天饭量买，少囤一点，更新鲜，也更省钱。"
+      }
+    },
+    {
+      "id": "negative_encode",
+      "type": "CLIP Text Encode",
+      "inputs": {
+        "text": "low quality, blurry, deformed, extra limbs, bad anatomy"
+      }
+    },
+    {
+      "id": "save_image",
+      "type": "Save Image",
+      "inputs": {
+        "filename_prefix": "assets/keyframes/ep01_s06_keyframe.jpg"
+      }
+    }
+  ],
+  "meta": {
+    "job_id": "ep01_s06_keyframe",
+    "template": "text_to_image",
+    "provider": "model_gateway",
+    "model_profile": "cheap-test",
+    "model": "gpt-image-2-c",
+    "request_style": "images_generations",
+    "endpoint": "/images/generations",
+    "result_endpoint": null,
+    "generation_options": {
+      "n": 1,
+      "quality": "low",
+      "format": "jpeg"
+    }
+  }
+}

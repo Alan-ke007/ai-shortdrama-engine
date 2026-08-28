@@ -1,0 +1,32 @@
+{
+  "job_id": "ep01_s03_keyframe",
+  "shot_id": "s03",
+  "episode": "ep01",
+  "stage": "keyframe",
+  "template": "text_to_image",
+  "provider": "model_gateway",
+  "model_profile": "cheap-test",
+  "model": "gpt-image-2-c",
+  "request_style": "images_generations",
+  "endpoint": "/images/generations",
+  "prompt": "暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 摊位木桌上, 一颗叶菜和两个水果放在一起, 小象讲解员, 小象轻轻按水果, 再扶起挺直的叶菜, 讲解, 第二摸状态。叶菜要挺，水果有弹性；表皮破损、发软的别选。",
+  "negative_prompt": "low quality, blurry, deformed, extra limbs, bad anatomy",
+  "output_type": "image",
+  "duration_sec": 5,
+  "characters": [
+    "food_guide"
+  ],
+  "scene": "摊位木桌上, 一颗叶菜和两个水果放在一起",
+  "action": "小象轻轻按水果, 再扶起挺直的叶菜",
+  "emotion": "讲解",
+  "reference_assets": [],
+  "asset_target": "assets/keyframes/ep01_s03_keyframe.jpg",
+  "depends_on": [],
+  "status": "queued",
+  "result_endpoint": null,
+  "generation_options": {
+    "n": 1,
+    "quality": "low",
+    "format": "jpeg"
+  }
+}

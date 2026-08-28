@@ -1,0 +1,7 @@
+{
+  "id": "live-keyframe-001",
+  "adapter": "model_gateway",
+  "model_profile": "cheap-test",
+  "only_job": "ep01_s01_keyframe",
+  "out": "jobs/worker/live-keyframe-001"
+}

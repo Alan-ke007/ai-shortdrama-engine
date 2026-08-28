@@ -1,0 +1,85 @@
+default_profile: n1n-gpt-image
+
+profiles:
+  cheap-test:
+    image_model: gpt-image-2-c
+    video_model: happyhorse-1.1-i2v
+    image_request_style: images_generations
+    video_request_style: responses
+    image_endpoint: /images/generations
+    video_endpoint: /responses
+    video_result_endpoint: /responses/{id}
+    image_options:
+      quality: low
+      format: jpeg
+
+  balanced:
+    image_model: replace-with-image-model
+    video_model: replace-with-video-model
+    request_style: responses
+    image_endpoint: /responses
+    video_endpoint: /responses
+
+  fast:
+    image_model: replace-with-fast-image-model
+    video_model: replace-with-fast-video-model
+    request_style: responses
+    image_endpoint: /responses
+    video_endpoint: /responses
+
+  quality:
+    image_model: replace-with-quality-image-model
+    video_model: replace-with-quality-video-model
+    request_style: responses
+    image_endpoint: /responses
+    video_endpoint: /responses
+
+  n1n-gpt-image:
+    image_model: gpt-image-2-c
+    video_model: kling-3.0-turbo
+    request_style: responses
+    image_endpoint: /responses
+    image_result_endpoint: /responses/{id}
+    video_endpoint: /responses
+
+  n1n-gemini-image:
+    image_model: gemini-3.1-flash-image
+    video_model: kling-3.0-turbo
+    request_style: responses
+    image_endpoint: /responses
+    video_endpoint: /responses
+
+  n1n-kling-video:
+    image_model: gpt-image-2-c
+    video_model: kling-3.0-turbo
+    request_style: responses
+    image_endpoint: /responses
+    video_endpoint: /responses
+
+  n1n-happyhorse-i2v:
+    image_model: gpt-image-2-c
+    video_model: happyhorse-1.1-i2v
+    request_style: responses
+    image_endpoint: /responses
+    video_endpoint: /responses
+
+  n1n-happyhorse-t2v:
+    image_model: gpt-image-2-c
+    video_model: happyhorse-1.1-t2v
+    request_style: responses
+    image_endpoint: /responses
+    video_endpoint: /responses
+
+  n1n-grok-video:
+    image_model: gpt-image-2-c
+    video_model: grok-imagine-video
+    request_style: responses
+    image_endpoint: /responses
+    video_endpoint: /responses
+
+  n1n-veo-fast:
+    image_model: gpt-image-2-c
+    video_model: veo_3_1_fast_vip
+    request_style: responses
+    image_endpoint: /responses
+    video_endpoint: /responses

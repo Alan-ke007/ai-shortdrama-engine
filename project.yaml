@@ -1,0 +1,30 @@
+name: food_picker_tips_30s
+language: zh
+aspect_ratio: "9:16"
+style: 暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮
+model_profile: cheap-test
+
+generation:
+  image_provider: model_gateway
+  video_provider: model_gateway
+  retry_limit: 2
+  save_versions: true
+
+comfyui:
+  enabled: true
+  base_url: http://127.0.0.1:8188
+  client_id: food_picker_tips_30s
+  submit_path: /prompt
+
+model_gateway:
+  base_url: https://llm-api.net/v1
+  api_key_env: N1N_API_KEY
+  profiles_file: model_profiles.yaml
+  timeout_sec: 120
+  poll_interval_sec: 3
+  poll_attempts: 0
+
+paths:
+  assets_dir: assets
+  jobs_dir: jobs
+  workflows_dir: workflow_templates

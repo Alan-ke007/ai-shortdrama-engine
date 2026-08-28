@@ -1,0 +1,80 @@
+- id: s01
+  episode: ep01
+  scene: 清晨菜市场水果摊, 暖色阳光, 桌上摆满西瓜桃子葡萄
+  characters:
+    - food_guide
+    - watermelon
+  duration_sec: 5
+  action: 小象站在西瓜筐边向镜头挥手, 字幕弹出“挑食物三步”
+  emotion: 轻快
+  dialogue: 去市场挑食物，别只挑最大最亮的，记住这三步。
+  shot_type: opening_wide
+  output_type: video
+  model_profile: cheap-test
+  reference_assets: []
+- id: s02
+  episode: ep01
+  scene: 水果摊特写, 桃子葡萄和叶菜自然摆放
+  characters:
+    - food_guide
+  duration_sec: 5
+  action: 小象指向颜色自然的水果和发蔫的叶菜做对比
+  emotion: 认真
+  dialogue: 第一看颜色。新鲜蔬果颜色自然、有光泽；发暗、发蔫的先放下。
+  shot_type: food_close_up
+  output_type: video
+  model_profile: cheap-test
+  reference_assets: []
+- id: s03
+  episode: ep01
+  scene: 摊位木桌上, 一颗叶菜和两个水果放在一起
+  characters:
+    - food_guide
+  duration_sec: 5
+  action: 小象轻轻按水果, 再扶起挺直的叶菜
+  emotion: 讲解
+  dialogue: 第二摸状态。叶菜要挺，水果有弹性；表皮破损、发软的别选。
+  shot_type: hand_demo
+  output_type: video
+  model_profile: cheap-test
+  reference_assets: []
+- id: s04
+  episode: ep01
+  scene: 菜市场摊前, 小象靠近水果闻气味
+  characters:
+    - food_guide
+  duration_sec: 5
+  action: 小象闻到清香点头, 闻到坏味道摇头
+  emotion: 机灵
+  dialogue: 第三闻味道。正常清香最好；酸味、酒味明显，说明已经不新鲜。
+  shot_type: medium_close
+  output_type: video
+  model_profile: cheap-test
+  reference_assets: []
+- id: s05
+  episode: ep01
+  scene: 两个西瓜并排特写, 瓜脐和纹路清楚
+  characters:
+    - food_guide
+    - watermelon
+  duration_sec: 5
+  action: 小象站在西瓜上, 镜头推近瓜脐和纹路, 轻拍西瓜
+  emotion: 活泼
+  dialogue: 挑西瓜看纹路清晰、瓜脐小，轻拍声音清脆，通常更稳。
+  shot_type: macro_demo
+  output_type: video
+  model_profile: cheap-test
+  reference_assets: []
+- id: s06
+  episode: ep01
+  scene: 收尾镜头, 小象把少量新鲜食物放进购物篮
+  characters:
+    - food_guide
+  duration_sec: 5
+  action: 小象举起购物篮, 屏幕出现总结字幕“看颜色 摸状态 闻味道”
+  emotion: 温暖
+  dialogue: 买肉鱼也一样，先看色泽再闻气味，别被灯光骗。最后按当天饭量买，少囤一点，更新鲜，也更省钱。
+  shot_type: ending_summary
+  output_type: video
+  model_profile: cheap-test
+  reference_assets: []

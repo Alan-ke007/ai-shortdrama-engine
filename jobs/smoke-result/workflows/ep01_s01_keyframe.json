@@ -1,0 +1,52 @@
+{
+  "template_name": "text_to_image",
+  "kind": "image",
+  "description": "ComfyUI template for character or scene images.",
+  "bindings": {
+    "prompt": "realistic, 便利店门口, 女主, 低头看手机后抬头, 压抑",
+    "negative_prompt": "low quality, blurry, deformed, extra limbs, bad anatomy",
+    "seed": "ep01_s01_keyframe",
+    "width": 1024,
+    "height": 1536,
+    "asset_target": "assets/keyframes/ep01_s01_keyframe.png"
+  },
+  "nodes": [
+    {
+      "id": "load_checkpoint",
+      "type": "Load Checkpoint",
+      "inputs": {
+        "ckpt_name": "cheap-test"
+      }
+    },
+    {
+      "id": "text_encode",
+      "type": "CLIP Text Encode",
+      "inputs": {
+        "text": "realistic, 便利店门口, 女主, 低头看手机后抬头, 压抑"
+      }
+    },
+    {
+      "id": "negative_encode",
+      "type": "CLIP Text Encode",
+      "inputs": {
+        "text": "low quality, blurry, deformed, extra limbs, bad anatomy"
+      }
+    },
+    {
+      "id": "save_image",
+      "type": "Save Image",
+      "inputs": {
+        "filename_prefix": "assets/keyframes/ep01_s01_keyframe.png"
+      }
+    }
+  ],
+  "meta": {
+    "job_id": "ep01_s01_keyframe",
+    "template": "text_to_image",
+    "provider": "model_gateway",
+    "model_profile": "cheap-test",
+    "model": "gpt-image-2-c",
+    "request_style": "images_generations",
+    "endpoint": "/images/generations"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "template_name": "image_to_video",
+  "kind": "video",
+  "description": "ComfyUI template for turning a keyframe into a video request bundle.",
+  "bindings": {
+    "input_image": "${job.reference_assets.0}",
+    "motion_prompt": "${prompt}",
+    "duration_sec": "${duration_sec}",
+    "seed": "${job_id}",
+    "asset_target": "${job.asset_target}"
+  },
+  "nodes": [
+    {
+      "id": "load_image",
+      "type": "Load Image",
+      "inputs": {
+        "image": "${job.reference_assets.0}"
+      }
+    },
+    {
+      "id": "motion_prompt",
+      "type": "Prompt Builder",
+      "inputs": {
+        "text": "${prompt}"
+      }
+    },
+    {
+      "id": "save_video",
+      "type": "Save Video",
+      "inputs": {
+        "filename": "${job.asset_target}"
+      }
+    }
+  ]
+}

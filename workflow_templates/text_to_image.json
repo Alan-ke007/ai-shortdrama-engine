@@ -1,0 +1,43 @@
+{
+  "template_name": "text_to_image",
+  "kind": "image",
+  "description": "ComfyUI template for character or scene images.",
+  "bindings": {
+    "prompt": "${prompt}",
+    "negative_prompt": "${negative_prompt}",
+    "seed": "${job_id}",
+    "width": 1024,
+    "height": 1536,
+    "asset_target": "${job.asset_target}"
+  },
+  "nodes": [
+    {
+      "id": "load_checkpoint",
+      "type": "Load Checkpoint",
+      "inputs": {
+        "ckpt_name": "${project.model_profile}"
+      }
+    },
+    {
+      "id": "text_encode",
+      "type": "CLIP Text Encode",
+      "inputs": {
+        "text": "${prompt}"
+      }
+    },
+    {
+      "id": "negative_encode",
+      "type": "CLIP Text Encode",
+      "inputs": {
+        "text": "${negative_prompt}"
+      }
+    },
+    {
+      "id": "save_image",
+      "type": "Save Image",
+      "inputs": {
+        "filename_prefix": "${job.asset_target}"
+      }
+    }
+  ]
+}

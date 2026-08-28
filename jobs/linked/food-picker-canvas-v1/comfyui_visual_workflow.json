@@ -1,0 +1,1478 @@
+{
+  "last_node_id": 43,
+  "last_link_id": 0,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "Note",
+      "pos": [
+        -420,
+        0
+      ],
+      "size": [
+        320,
+        150
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "codex_dialogue",
+        "codex_node_type": "CodexDialogue",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "Codex 对话入口\ntype: CodexDialogue\nnext: shot:s01 (整理成镜头状态) | shot:s02 (整理成镜头状态) | shot:s03 (整理成镜头状态) | shot:s04 (整理成镜头状态) | shot:s05 (整理成镜头状态) | shot:s06 (整理成镜头状态)"
+      ],
+      "color": "#23395d",
+      "bgcolor": "#dbeafe"
+    },
+    {
+      "id": 2,
+      "type": "Note",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        340,
+        190
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "shot:s01",
+        "codex_node_type": "ShotState",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "镜头 s01\ntype: ShotState\nscene: 清晨菜市场水果摊, 暖色阳光, 桌上摆满西瓜桃子葡萄\naction: 小象站在西瓜筐边向镜头挥手, 字幕弹出“挑食物三步”\nemotion: 轻快\nnext: comfy:ep01_s01_keyframe (可视化流程) | comfy:ep01_s01_video (可视化流程)"
+      ],
+      "color": "#3b3b1f",
+      "bgcolor": "#fef3c7"
+    },
+    {
+      "id": 3,
+      "type": "Note",
+      "pos": [
+        420,
+        0
+      ],
+      "size": [
+        390,
+        170
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "comfy:ep01_s01_keyframe",
+        "codex_node_type": "ComfyUICanvas",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "ComfyUI 画布: ep01_s01_keyframe\ntype: ComfyUICanvas\nstage: keyframe\nprompt: 暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 清晨菜市场水果摊, 暖色阳光, 桌上摆满西瓜桃子葡萄, 小象讲解员, 西瓜, 小象站在西瓜筐边向镜头挥手, 字幕弹出“挑食物三步”, 轻快, 去市场挑食物，别只挑最大最亮的，记住这三步。\nasset_target: assets/keyframes/ep01_s01_keyframe.jpg\nnext: gateway:ep01_s01_keyframe (同一份提示词和参数)"
+      ],
+      "color": "#1f3a2e",
+      "bgcolor": "#dcfce7"
+    },
+    {
+      "id": 4,
+      "type": "Note",
+      "pos": [
+        880,
+        0
+      ],
+      "size": [
+        390,
+        170
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "gateway:ep01_s01_keyframe",
+        "codex_node_type": "GatewayModelRequest",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "中转站模型: gpt-image-2-c\ntype: GatewayModelRequest\nmodel_profile: cheap-test\nmodel: gpt-image-2-c\nendpoint: /images/generations\nurl: https://llm-api.net/v1/images/generations\nnext: asset:ep01_s01_keyframe (生成结果保存)"
+      ],
+      "color": "#3a2448",
+      "bgcolor": "#f3e8ff"
+    },
+    {
+      "id": 5,
+      "type": "Note",
+      "pos": [
+        1340,
+        0
+      ],
+      "size": [
+        340,
+        130
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "asset:ep01_s01_keyframe",
+        "codex_node_type": "AssetTarget",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "assets/keyframes/ep01_s01_keyframe.jpg\ntype: AssetTarget\noutput_type: image"
+      ],
+      "color": "#422006",
+      "bgcolor": "#ffedd5"
+    },
+    {
+      "id": 6,
+      "type": "Note",
+      "pos": [
+        460,
+        170
+      ],
+      "size": [
+        390,
+        170
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "comfy:ep01_s01_video",
+        "codex_node_type": "ComfyUICanvas",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "ComfyUI 画布: ep01_s01_video\ntype: ComfyUICanvas\nstage: video\nprompt: 暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 清晨菜市场水果摊, 暖色阳光, 桌上摆满西瓜桃子葡萄, 小象讲解员, 西瓜, 小象站在西瓜筐边向镜头挥手, 字幕弹出“挑食物三步”, 轻快, 去市场挑食物，别只挑最大最亮的，记住这三步。\nasset_target: assets/videos/ep01_s01_video.mp4\nnext: gateway:ep01_s01_video (同一份提示词和参数)"
+      ],
+      "color": "#1f3a2e",
+      "bgcolor": "#dcfce7"
+    },
+    {
+      "id": 7,
+      "type": "Note",
+      "pos": [
+        880,
+        170
+      ],
+      "size": [
+        390,
+        170
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "gateway:ep01_s01_video",
+        "codex_node_type": "GatewayModelRequest",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "中转站模型: happyhorse-1.1-i2v\ntype: GatewayModelRequest\nmodel_profile: cheap-test\nmodel: happyhorse-1.1-i2v\nendpoint: /responses\nurl: https://llm-api.net/v1/responses\nnext: asset:ep01_s01_video (生成结果保存)"
+      ],
+      "color": "#3a2448",
+      "bgcolor": "#f3e8ff"
+    },
+    {
+      "id": 8,
+      "type": "Note",
+      "pos": [
+        1340,
+        170
+      ],
+      "size": [
+        340,
+        130
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "asset:ep01_s01_video",
+        "codex_node_type": "AssetTarget",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "assets/videos/ep01_s01_video.mp4\ntype: AssetTarget\noutput_type: video"
+      ],
+      "color": "#422006",
+      "bgcolor": "#ffedd5"
+    },
+    {
+      "id": 9,
+      "type": "Note",
+      "pos": [
+        0,
+        360
+      ],
+      "size": [
+        340,
+        190
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "shot:s02",
+        "codex_node_type": "ShotState",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "镜头 s02\ntype: ShotState\nscene: 水果摊特写, 桃子葡萄和叶菜自然摆放\naction: 小象指向颜色自然的水果和发蔫的叶菜做对比\nemotion: 认真\nnext: comfy:ep01_s02_keyframe (可视化流程) | comfy:ep01_s02_video (可视化流程)"
+      ],
+      "color": "#3b3b1f",
+      "bgcolor": "#fef3c7"
+    },
+    {
+      "id": 10,
+      "type": "Note",
+      "pos": [
+        420,
+        360
+      ],
+      "size": [
+        390,
+        170
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "comfy:ep01_s02_keyframe",
+        "codex_node_type": "ComfyUICanvas",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "ComfyUI 画布: ep01_s02_keyframe\ntype: ComfyUICanvas\nstage: keyframe\nprompt: 暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 水果摊特写, 桃子葡萄和叶菜自然摆放, 小象讲解员, 小象指向颜色自然的水果和发蔫的叶菜做对比, 认真, 第一看颜色。新鲜蔬果颜色自然、有光泽；发暗、发蔫的先放下。\nasset_target: assets/keyframes/ep01_s02_keyframe.jpg\nnext: gateway:ep01_s02_keyframe (同一份提示词和参数)"
+      ],
+      "color": "#1f3a2e",
+      "bgcolor": "#dcfce7"
+    },
+    {
+      "id": 11,
+      "type": "Note",
+      "pos": [
+        880,
+        360
+      ],
+      "size": [
+        390,
+        170
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "gateway:ep01_s02_keyframe",
+        "codex_node_type": "GatewayModelRequest",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "中转站模型: gpt-image-2-c\ntype: GatewayModelRequest\nmodel_profile: cheap-test\nmodel: gpt-image-2-c\nendpoint: /images/generations\nurl: https://llm-api.net/v1/images/generations\nnext: asset:ep01_s02_keyframe (生成结果保存)"
+      ],
+      "color": "#3a2448",
+      "bgcolor": "#f3e8ff"
+    },
+    {
+      "id": 12,
+      "type": "Note",
+      "pos": [
+        1340,
+        360
+      ],
+      "size": [
+        340,
+        130
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "asset:ep01_s02_keyframe",
+        "codex_node_type": "AssetTarget",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "assets/keyframes/ep01_s02_keyframe.jpg\ntype: AssetTarget\noutput_type: image"
+      ],
+      "color": "#422006",
+      "bgcolor": "#ffedd5"
+    },
+    {
+      "id": 13,
+      "type": "Note",
+      "pos": [
+        460,
+        530
+      ],
+      "size": [
+        390,
+        170
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "comfy:ep01_s02_video",
+        "codex_node_type": "ComfyUICanvas",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "ComfyUI 画布: ep01_s02_video\ntype: ComfyUICanvas\nstage: video\nprompt: 暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 水果摊特写, 桃子葡萄和叶菜自然摆放, 小象讲解员, 小象指向颜色自然的水果和发蔫的叶菜做对比, 认真, 第一看颜色。新鲜蔬果颜色自然、有光泽；发暗、发蔫的先放下。\nasset_target: assets/videos/ep01_s02_video.mp4\nnext: gateway:ep01_s02_video (同一份提示词和参数)"
+      ],
+      "color": "#1f3a2e",
+      "bgcolor": "#dcfce7"
+    },
+    {
+      "id": 14,
+      "type": "Note",
+      "pos": [
+        880,
+        530
+      ],
+      "size": [
+        390,
+        170
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "gateway:ep01_s02_video",
+        "codex_node_type": "GatewayModelRequest",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "中转站模型: happyhorse-1.1-i2v\ntype: GatewayModelRequest\nmodel_profile: cheap-test\nmodel: happyhorse-1.1-i2v\nendpoint: /responses\nurl: https://llm-api.net/v1/responses\nnext: asset:ep01_s02_video (生成结果保存)"
+      ],
+      "color": "#3a2448",
+      "bgcolor": "#f3e8ff"
+    },
+    {
+      "id": 15,
+      "type": "Note",
+      "pos": [
+        1340,
+        530
+      ],
+      "size": [
+        340,
+        130
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "asset:ep01_s02_video",
+        "codex_node_type": "AssetTarget",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "assets/videos/ep01_s02_video.mp4\ntype: AssetTarget\noutput_type: video"
+      ],
+      "color": "#422006",
+      "bgcolor": "#ffedd5"
+    },
+    {
+      "id": 16,
+      "type": "Note",
+      "pos": [
+        0,
+        720
+      ],
+      "size": [
+        340,
+        190
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "shot:s03",
+        "codex_node_type": "ShotState",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "镜头 s03\ntype: ShotState\nscene: 摊位木桌上, 一颗叶菜和两个水果放在一起\naction: 小象轻轻按水果, 再扶起挺直的叶菜\nemotion: 讲解\nnext: comfy:ep01_s03_keyframe (可视化流程) | comfy:ep01_s03_video (可视化流程)"
+      ],
+      "color": "#3b3b1f",
+      "bgcolor": "#fef3c7"
+    },
+    {
+      "id": 17,
+      "type": "Note",
+      "pos": [
+        420,
+        720
+      ],
+      "size": [
+        390,
+        170
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "comfy:ep01_s03_keyframe",
+        "codex_node_type": "ComfyUICanvas",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "ComfyUI 画布: ep01_s03_keyframe\ntype: ComfyUICanvas\nstage: keyframe\nprompt: 暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 摊位木桌上, 一颗叶菜和两个水果放在一起, 小象讲解员, 小象轻轻按水果, 再扶起挺直的叶菜, 讲解, 第二摸状态。叶菜要挺，水果有弹性；表皮破损、发软的别选。\nasset_target: assets/keyframes/ep01_s03_keyframe.jpg\nnext: gateway:ep01_s03_keyframe (同一份提示词和参数)"
+      ],
+      "color": "#1f3a2e",
+      "bgcolor": "#dcfce7"
+    },
+    {
+      "id": 18,
+      "type": "Note",
+      "pos": [
+        880,
+        720
+      ],
+      "size": [
+        390,
+        170
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "gateway:ep01_s03_keyframe",
+        "codex_node_type": "GatewayModelRequest",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "中转站模型: gpt-image-2-c\ntype: GatewayModelRequest\nmodel_profile: cheap-test\nmodel: gpt-image-2-c\nendpoint: /images/generations\nurl: https://llm-api.net/v1/images/generations\nnext: asset:ep01_s03_keyframe (生成结果保存)"
+      ],
+      "color": "#3a2448",
+      "bgcolor": "#f3e8ff"
+    },
+    {
+      "id": 19,
+      "type": "Note",
+      "pos": [
+        1340,
+        720
+      ],
+      "size": [
+        340,
+        130
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "asset:ep01_s03_keyframe",
+        "codex_node_type": "AssetTarget",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "assets/keyframes/ep01_s03_keyframe.jpg\ntype: AssetTarget\noutput_type: image"
+      ],
+      "color": "#422006",
+      "bgcolor": "#ffedd5"
+    },
+    {
+      "id": 20,
+      "type": "Note",
+      "pos": [
+        460,
+        890
+      ],
+      "size": [
+        390,
+        170
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "comfy:ep01_s03_video",
+        "codex_node_type": "ComfyUICanvas",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "ComfyUI 画布: ep01_s03_video\ntype: ComfyUICanvas\nstage: video\nprompt: 暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 摊位木桌上, 一颗叶菜和两个水果放在一起, 小象讲解员, 小象轻轻按水果, 再扶起挺直的叶菜, 讲解, 第二摸状态。叶菜要挺，水果有弹性；表皮破损、发软的别选。\nasset_target: assets/videos/ep01_s03_video.mp4\nnext: gateway:ep01_s03_video (同一份提示词和参数)"
+      ],
+      "color": "#1f3a2e",
+      "bgcolor": "#dcfce7"
+    },
+    {
+      "id": 21,
+      "type": "Note",
+      "pos": [
+        880,
+        890
+      ],
+      "size": [
+        390,
+        170
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "gateway:ep01_s03_video",
+        "codex_node_type": "GatewayModelRequest",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "中转站模型: happyhorse-1.1-i2v\ntype: GatewayModelRequest\nmodel_profile: cheap-test\nmodel: happyhorse-1.1-i2v\nendpoint: /responses\nurl: https://llm-api.net/v1/responses\nnext: asset:ep01_s03_video (生成结果保存)"
+      ],
+      "color": "#3a2448",
+      "bgcolor": "#f3e8ff"
+    },
+    {
+      "id": 22,
+      "type": "Note",
+      "pos": [
+        1340,
+        890
+      ],
+      "size": [
+        340,
+        130
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "asset:ep01_s03_video",
+        "codex_node_type": "AssetTarget",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "assets/videos/ep01_s03_video.mp4\ntype: AssetTarget\noutput_type: video"
+      ],
+      "color": "#422006",
+      "bgcolor": "#ffedd5"
+    },
+    {
+      "id": 23,
+      "type": "Note",
+      "pos": [
+        0,
+        1080
+      ],
+      "size": [
+        340,
+        190
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "shot:s04",
+        "codex_node_type": "ShotState",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "镜头 s04\ntype: ShotState\nscene: 菜市场摊前, 小象靠近水果闻气味\naction: 小象闻到清香点头, 闻到坏味道摇头\nemotion: 机灵\nnext: comfy:ep01_s04_keyframe (可视化流程) | comfy:ep01_s04_video (可视化流程)"
+      ],
+      "color": "#3b3b1f",
+      "bgcolor": "#fef3c7"
+    },
+    {
+      "id": 24,
+      "type": "Note",
+      "pos": [
+        420,
+        1080
+      ],
+      "size": [
+        390,
+        170
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "comfy:ep01_s04_keyframe",
+        "codex_node_type": "ComfyUICanvas",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "ComfyUI 画布: ep01_s04_keyframe\ntype: ComfyUICanvas\nstage: keyframe\nprompt: 暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 菜市场摊前, 小象靠近水果闻气味, 小象讲解员, 小象闻到清香点头, 闻到坏味道摇头, 机灵, 第三闻味道。正常清香最好；酸味、酒味明显，说明已经不新鲜。\nasset_target: assets/keyframes/ep01_s04_keyframe.jpg\nnext: gateway:ep01_s04_keyframe (同一份提示词和参数)"
+      ],
+      "color": "#1f3a2e",
+      "bgcolor": "#dcfce7"
+    },
+    {
+      "id": 25,
+      "type": "Note",
+      "pos": [
+        880,
+        1080
+      ],
+      "size": [
+        390,
+        170
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "gateway:ep01_s04_keyframe",
+        "codex_node_type": "GatewayModelRequest",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "中转站模型: gpt-image-2-c\ntype: GatewayModelRequest\nmodel_profile: cheap-test\nmodel: gpt-image-2-c\nendpoint: /images/generations\nurl: https://llm-api.net/v1/images/generations\nnext: asset:ep01_s04_keyframe (生成结果保存)"
+      ],
+      "color": "#3a2448",
+      "bgcolor": "#f3e8ff"
+    },
+    {
+      "id": 26,
+      "type": "Note",
+      "pos": [
+        1340,
+        1080
+      ],
+      "size": [
+        340,
+        130
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "asset:ep01_s04_keyframe",
+        "codex_node_type": "AssetTarget",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "assets/keyframes/ep01_s04_keyframe.jpg\ntype: AssetTarget\noutput_type: image"
+      ],
+      "color": "#422006",
+      "bgcolor": "#ffedd5"
+    },
+    {
+      "id": 27,
+      "type": "Note",
+      "pos": [
+        460,
+        1250
+      ],
+      "size": [
+        390,
+        170
+      ],
+      "flags": {},
+      "order": 26,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "comfy:ep01_s04_video",
+        "codex_node_type": "ComfyUICanvas",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "ComfyUI 画布: ep01_s04_video\ntype: ComfyUICanvas\nstage: video\nprompt: 暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 菜市场摊前, 小象靠近水果闻气味, 小象讲解员, 小象闻到清香点头, 闻到坏味道摇头, 机灵, 第三闻味道。正常清香最好；酸味、酒味明显，说明已经不新鲜。\nasset_target: assets/videos/ep01_s04_video.mp4\nnext: gateway:ep01_s04_video (同一份提示词和参数)"
+      ],
+      "color": "#1f3a2e",
+      "bgcolor": "#dcfce7"
+    },
+    {
+      "id": 28,
+      "type": "Note",
+      "pos": [
+        880,
+        1250
+      ],
+      "size": [
+        390,
+        170
+      ],
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "gateway:ep01_s04_video",
+        "codex_node_type": "GatewayModelRequest",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "中转站模型: happyhorse-1.1-i2v\ntype: GatewayModelRequest\nmodel_profile: cheap-test\nmodel: happyhorse-1.1-i2v\nendpoint: /responses\nurl: https://llm-api.net/v1/responses\nnext: asset:ep01_s04_video (生成结果保存)"
+      ],
+      "color": "#3a2448",
+      "bgcolor": "#f3e8ff"
+    },
+    {
+      "id": 29,
+      "type": "Note",
+      "pos": [
+        1340,
+        1250
+      ],
+      "size": [
+        340,
+        130
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "asset:ep01_s04_video",
+        "codex_node_type": "AssetTarget",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "assets/videos/ep01_s04_video.mp4\ntype: AssetTarget\noutput_type: video"
+      ],
+      "color": "#422006",
+      "bgcolor": "#ffedd5"
+    },
+    {
+      "id": 30,
+      "type": "Note",
+      "pos": [
+        0,
+        1440
+      ],
+      "size": [
+        340,
+        190
+      ],
+      "flags": {},
+      "order": 29,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "shot:s05",
+        "codex_node_type": "ShotState",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "镜头 s05\ntype: ShotState\nscene: 两个西瓜并排特写, 瓜脐和纹路清楚\naction: 小象站在西瓜上, 镜头推近瓜脐和纹路, 轻拍西瓜\nemotion: 活泼\nnext: comfy:ep01_s05_keyframe (可视化流程) | comfy:ep01_s05_video (可视化流程)"
+      ],
+      "color": "#3b3b1f",
+      "bgcolor": "#fef3c7"
+    },
+    {
+      "id": 31,
+      "type": "Note",
+      "pos": [
+        420,
+        1440
+      ],
+      "size": [
+        390,
+        170
+      ],
+      "flags": {},
+      "order": 30,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "comfy:ep01_s05_keyframe",
+        "codex_node_type": "ComfyUICanvas",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "ComfyUI 画布: ep01_s05_keyframe\ntype: ComfyUICanvas\nstage: keyframe\nprompt: 暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 两个西瓜并排特写, 瓜脐和纹路清楚, 小象讲解员, 西瓜, 小象站在西瓜上, 镜头推近瓜脐和纹路, 轻拍西瓜, 活泼, 挑西瓜看纹路清晰、瓜脐小，轻拍声音清脆，通常更稳。\nasset_target: assets/keyframes/ep01_s05_keyframe.jpg\nnext: gateway:ep01_s05_keyframe (同一份提示词和参数)"
+      ],
+      "color": "#1f3a2e",
+      "bgcolor": "#dcfce7"
+    },
+    {
+      "id": 32,
+      "type": "Note",
+      "pos": [
+        880,
+        1440
+      ],
+      "size": [
+        390,
+        170
+      ],
+      "flags": {},
+      "order": 31,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "gateway:ep01_s05_keyframe",
+        "codex_node_type": "GatewayModelRequest",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "中转站模型: gpt-image-2-c\ntype: GatewayModelRequest\nmodel_profile: cheap-test\nmodel: gpt-image-2-c\nendpoint: /images/generations\nurl: https://llm-api.net/v1/images/generations\nnext: asset:ep01_s05_keyframe (生成结果保存)"
+      ],
+      "color": "#3a2448",
+      "bgcolor": "#f3e8ff"
+    },
+    {
+      "id": 33,
+      "type": "Note",
+      "pos": [
+        1340,
+        1440
+      ],
+      "size": [
+        340,
+        130
+      ],
+      "flags": {},
+      "order": 32,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "asset:ep01_s05_keyframe",
+        "codex_node_type": "AssetTarget",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "assets/keyframes/ep01_s05_keyframe.jpg\ntype: AssetTarget\noutput_type: image"
+      ],
+      "color": "#422006",
+      "bgcolor": "#ffedd5"
+    },
+    {
+      "id": 34,
+      "type": "Note",
+      "pos": [
+        460,
+        1610
+      ],
+      "size": [
+        390,
+        170
+      ],
+      "flags": {},
+      "order": 33,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "comfy:ep01_s05_video",
+        "codex_node_type": "ComfyUICanvas",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "ComfyUI 画布: ep01_s05_video\ntype: ComfyUICanvas\nstage: video\nprompt: 暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 两个西瓜并排特写, 瓜脐和纹路清楚, 小象讲解员, 西瓜, 小象站在西瓜上, 镜头推近瓜脐和纹路, 轻拍西瓜, 活泼, 挑西瓜看纹路清晰、瓜脐小，轻拍声音清脆，通常更稳。\nasset_target: assets/videos/ep01_s05_video.mp4\nnext: gateway:ep01_s05_video (同一份提示词和参数)"
+      ],
+      "color": "#1f3a2e",
+      "bgcolor": "#dcfce7"
+    },
+    {
+      "id": 35,
+      "type": "Note",
+      "pos": [
+        880,
+        1610
+      ],
+      "size": [
+        390,
+        170
+      ],
+      "flags": {},
+      "order": 34,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "gateway:ep01_s05_video",
+        "codex_node_type": "GatewayModelRequest",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "中转站模型: happyhorse-1.1-i2v\ntype: GatewayModelRequest\nmodel_profile: cheap-test\nmodel: happyhorse-1.1-i2v\nendpoint: /responses\nurl: https://llm-api.net/v1/responses\nnext: asset:ep01_s05_video (生成结果保存)"
+      ],
+      "color": "#3a2448",
+      "bgcolor": "#f3e8ff"
+    },
+    {
+      "id": 36,
+      "type": "Note",
+      "pos": [
+        1340,
+        1610
+      ],
+      "size": [
+        340,
+        130
+      ],
+      "flags": {},
+      "order": 35,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "asset:ep01_s05_video",
+        "codex_node_type": "AssetTarget",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "assets/videos/ep01_s05_video.mp4\ntype: AssetTarget\noutput_type: video"
+      ],
+      "color": "#422006",
+      "bgcolor": "#ffedd5"
+    },
+    {
+      "id": 37,
+      "type": "Note",
+      "pos": [
+        0,
+        1800
+      ],
+      "size": [
+        340,
+        190
+      ],
+      "flags": {},
+      "order": 36,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "shot:s06",
+        "codex_node_type": "ShotState",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "镜头 s06\ntype: ShotState\nscene: 收尾镜头, 小象把少量新鲜食物放进购物篮\naction: 小象举起购物篮, 屏幕出现总结字幕“看颜色 摸状态 闻味道”\nemotion: 温暖\nnext: comfy:ep01_s06_keyframe (可视化流程) | comfy:ep01_s06_video (可视化流程)"
+      ],
+      "color": "#3b3b1f",
+      "bgcolor": "#fef3c7"
+    },
+    {
+      "id": 38,
+      "type": "Note",
+      "pos": [
+        420,
+        1800
+      ],
+      "size": [
+        390,
+        170
+      ],
+      "flags": {},
+      "order": 37,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "comfy:ep01_s06_keyframe",
+        "codex_node_type": "ComfyUICanvas",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "ComfyUI 画布: ep01_s06_keyframe\ntype: ComfyUICanvas\nstage: keyframe\nprompt: 暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 收尾镜头, 小象把少量新鲜食物放进购物篮, 小象讲解员, 小象举起购物篮, 屏幕出现总结字幕“看颜色 摸状态 闻味道”, 温暖, 买肉鱼也一样，先看色泽再闻气味，别被灯光骗。最后按当天饭量买，少囤一点，更新鲜，也更省钱。\nasset_target: assets/keyframes/ep01_s06_keyframe.jpg\nnext: gateway:ep01_s06_keyframe (同一份提示词和参数)"
+      ],
+      "color": "#1f3a2e",
+      "bgcolor": "#dcfce7"
+    },
+    {
+      "id": 39,
+      "type": "Note",
+      "pos": [
+        880,
+        1800
+      ],
+      "size": [
+        390,
+        170
+      ],
+      "flags": {},
+      "order": 38,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "gateway:ep01_s06_keyframe",
+        "codex_node_type": "GatewayModelRequest",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "中转站模型: gpt-image-2-c\ntype: GatewayModelRequest\nmodel_profile: cheap-test\nmodel: gpt-image-2-c\nendpoint: /images/generations\nurl: https://llm-api.net/v1/images/generations\nnext: asset:ep01_s06_keyframe (生成结果保存)"
+      ],
+      "color": "#3a2448",
+      "bgcolor": "#f3e8ff"
+    },
+    {
+      "id": 40,
+      "type": "Note",
+      "pos": [
+        1340,
+        1800
+      ],
+      "size": [
+        340,
+        130
+      ],
+      "flags": {},
+      "order": 39,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "asset:ep01_s06_keyframe",
+        "codex_node_type": "AssetTarget",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "assets/keyframes/ep01_s06_keyframe.jpg\ntype: AssetTarget\noutput_type: image"
+      ],
+      "color": "#422006",
+      "bgcolor": "#ffedd5"
+    },
+    {
+      "id": 41,
+      "type": "Note",
+      "pos": [
+        460,
+        1970
+      ],
+      "size": [
+        390,
+        170
+      ],
+      "flags": {},
+      "order": 40,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "comfy:ep01_s06_video",
+        "codex_node_type": "ComfyUICanvas",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "ComfyUI 画布: ep01_s06_video\ntype: ComfyUICanvas\nstage: video\nprompt: 暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 收尾镜头, 小象把少量新鲜食物放进购物篮, 小象讲解员, 小象举起购物篮, 屏幕出现总结字幕“看颜色 摸状态 闻味道”, 温暖, 买肉鱼也一样，先看色泽再闻气味，别被灯光骗。最后按当天饭量买，少囤一点，更新鲜，也更省钱。\nasset_target: assets/videos/ep01_s06_video.mp4\nnext: gateway:ep01_s06_video (同一份提示词和参数)"
+      ],
+      "color": "#1f3a2e",
+      "bgcolor": "#dcfce7"
+    },
+    {
+      "id": 42,
+      "type": "Note",
+      "pos": [
+        880,
+        1970
+      ],
+      "size": [
+        390,
+        170
+      ],
+      "flags": {},
+      "order": 41,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "gateway:ep01_s06_video",
+        "codex_node_type": "GatewayModelRequest",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "中转站模型: happyhorse-1.1-i2v\ntype: GatewayModelRequest\nmodel_profile: cheap-test\nmodel: happyhorse-1.1-i2v\nendpoint: /responses\nurl: https://llm-api.net/v1/responses\nnext: asset:ep01_s06_video (生成结果保存)"
+      ],
+      "color": "#3a2448",
+      "bgcolor": "#f3e8ff"
+    },
+    {
+      "id": 43,
+      "type": "Note",
+      "pos": [
+        1340,
+        1970
+      ],
+      "size": [
+        340,
+        130
+      ],
+      "flags": {},
+      "order": 42,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "asset:ep01_s06_video",
+        "codex_node_type": "AssetTarget",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "assets/videos/ep01_s06_video.mp4\ntype: AssetTarget\noutput_type: video"
+      ],
+      "color": "#422006",
+      "bgcolor": "#ffedd5"
+    }
+  ],
+  "links": [],
+  "groups": [
+    {
+      "title": "Codex Project: food_picker_tips_30s",
+      "bounding": [
+        -520,
+        -90,
+        2300,
+        3440
+      ],
+      "color": "#94a3b8",
+      "font_size": 24
+    },
+    {
+      "title": "Shot s01",
+      "bounding": [
+        -40,
+        -50,
+        1780,
+        310
+      ],
+      "color": "#64748b",
+      "font_size": 18
+    },
+    {
+      "title": "Shot s02",
+      "bounding": [
+        -40,
+        310,
+        1780,
+        310
+      ],
+      "color": "#64748b",
+      "font_size": 18
+    },
+    {
+      "title": "Shot s03",
+      "bounding": [
+        -40,
+        670,
+        1780,
+        310
+      ],
+      "color": "#64748b",
+      "font_size": 18
+    },
+    {
+      "title": "Shot s04",
+      "bounding": [
+        -40,
+        1030,
+        1780,
+        310
+      ],
+      "color": "#64748b",
+      "font_size": 18
+    },
+    {
+      "title": "Shot s05",
+      "bounding": [
+        -40,
+        1390,
+        1780,
+        310
+      ],
+      "color": "#64748b",
+      "font_size": 18
+    },
+    {
+      "title": "Shot s06",
+      "bounding": [
+        -40,
+        1750,
+        1780,
+        310
+      ],
+      "color": "#64748b",
+      "font_size": 18
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.75,
+      "offset": [
+        120,
+        100
+      ]
+    },
+    "codex_canvas": {
+      "kind": "codex_comfyui_gateway_link",
+      "project": {
+        "name": "food_picker_tips_30s",
+        "aspect_ratio": "9:16",
+        "style": "暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮"
+      },
+      "edges": [
+        {
+          "from": "codex_dialogue",
+          "to": "shot:s01",
+          "label": "整理成镜头状态"
+        },
+        {
+          "from": "shot:s01",
+          "to": "comfy:ep01_s01_keyframe",
+          "label": "可视化流程"
+        },
+        {
+          "from": "comfy:ep01_s01_keyframe",
+          "to": "gateway:ep01_s01_keyframe",
+          "label": "同一份提示词和参数"
+        },
+        {
+          "from": "gateway:ep01_s01_keyframe",
+          "to": "asset:ep01_s01_keyframe",
+          "label": "生成结果保存"
+        },
+        {
+          "from": "shot:s01",
+          "to": "comfy:ep01_s01_video",
+          "label": "可视化流程"
+        },
+        {
+          "from": "comfy:ep01_s01_video",
+          "to": "gateway:ep01_s01_video",
+          "label": "同一份提示词和参数"
+        },
+        {
+          "from": "gateway:ep01_s01_video",
+          "to": "asset:ep01_s01_video",
+          "label": "生成结果保存"
+        },
+        {
+          "from": "codex_dialogue",
+          "to": "shot:s02",
+          "label": "整理成镜头状态"
+        },
+        {
+          "from": "shot:s02",
+          "to": "comfy:ep01_s02_keyframe",
+          "label": "可视化流程"
+        },
+        {
+          "from": "comfy:ep01_s02_keyframe",
+          "to": "gateway:ep01_s02_keyframe",
+          "label": "同一份提示词和参数"
+        },
+        {
+          "from": "gateway:ep01_s02_keyframe",
+          "to": "asset:ep01_s02_keyframe",
+          "label": "生成结果保存"
+        },
+        {
+          "from": "shot:s02",
+          "to": "comfy:ep01_s02_video",
+          "label": "可视化流程"
+        },
+        {
+          "from": "comfy:ep01_s02_video",
+          "to": "gateway:ep01_s02_video",
+          "label": "同一份提示词和参数"
+        },
+        {
+          "from": "gateway:ep01_s02_video",
+          "to": "asset:ep01_s02_video",
+          "label": "生成结果保存"
+        },
+        {
+          "from": "codex_dialogue",
+          "to": "shot:s03",
+          "label": "整理成镜头状态"
+        },
+        {
+          "from": "shot:s03",
+          "to": "comfy:ep01_s03_keyframe",
+          "label": "可视化流程"
+        },
+        {
+          "from": "comfy:ep01_s03_keyframe",
+          "to": "gateway:ep01_s03_keyframe",
+          "label": "同一份提示词和参数"
+        },
+        {
+          "from": "gateway:ep01_s03_keyframe",
+          "to": "asset:ep01_s03_keyframe",
+          "label": "生成结果保存"
+        },
+        {
+          "from": "shot:s03",
+          "to": "comfy:ep01_s03_video",
+          "label": "可视化流程"
+        },
+        {
+          "from": "comfy:ep01_s03_video",
+          "to": "gateway:ep01_s03_video",
+          "label": "同一份提示词和参数"
+        },
+        {
+          "from": "gateway:ep01_s03_video",
+          "to": "asset:ep01_s03_video",
+          "label": "生成结果保存"
+        },
+        {
+          "from": "codex_dialogue",
+          "to": "shot:s04",
+          "label": "整理成镜头状态"
+        },
+        {
+          "from": "shot:s04",
+          "to": "comfy:ep01_s04_keyframe",
+          "label": "可视化流程"
+        },
+        {
+          "from": "comfy:ep01_s04_keyframe",
+          "to": "gateway:ep01_s04_keyframe",
+          "label": "同一份提示词和参数"
+        },
+        {
+          "from": "gateway:ep01_s04_keyframe",
+          "to": "asset:ep01_s04_keyframe",
+          "label": "生成结果保存"
+        },
+        {
+          "from": "shot:s04",
+          "to": "comfy:ep01_s04_video",
+          "label": "可视化流程"
+        },
+        {
+          "from": "comfy:ep01_s04_video",
+          "to": "gateway:ep01_s04_video",
+          "label": "同一份提示词和参数"
+        },
+        {
+          "from": "gateway:ep01_s04_video",
+          "to": "asset:ep01_s04_video",
+          "label": "生成结果保存"
+        },
+        {
+          "from": "codex_dialogue",
+          "to": "shot:s05",
+          "label": "整理成镜头状态"
+        },
+        {
+          "from": "shot:s05",
+          "to": "comfy:ep01_s05_keyframe",
+          "label": "可视化流程"
+        },
+        {
+          "from": "comfy:ep01_s05_keyframe",
+          "to": "gateway:ep01_s05_keyframe",
+          "label": "同一份提示词和参数"
+        },
+        {
+          "from": "gateway:ep01_s05_keyframe",
+          "to": "asset:ep01_s05_keyframe",
+          "label": "生成结果保存"
+        },
+        {
+          "from": "shot:s05",
+          "to": "comfy:ep01_s05_video",
+          "label": "可视化流程"
+        },
+        {
+          "from": "comfy:ep01_s05_video",
+          "to": "gateway:ep01_s05_video",
+          "label": "同一份提示词和参数"
+        },
+        {
+          "from": "gateway:ep01_s05_video",
+          "to": "asset:ep01_s05_video",
+          "label": "生成结果保存"
+        },
+        {
+          "from": "codex_dialogue",
+          "to": "shot:s06",
+          "label": "整理成镜头状态"
+        },
+        {
+          "from": "shot:s06",
+          "to": "comfy:ep01_s06_keyframe",
+          "label": "可视化流程"
+        },
+        {
+          "from": "comfy:ep01_s06_keyframe",
+          "to": "gateway:ep01_s06_keyframe",
+          "label": "同一份提示词和参数"
+        },
+        {
+          "from": "gateway:ep01_s06_keyframe",
+          "to": "asset:ep01_s06_keyframe",
+          "label": "生成结果保存"
+        },
+        {
+          "from": "shot:s06",
+          "to": "comfy:ep01_s06_video",
+          "label": "可视化流程"
+        },
+        {
+          "from": "comfy:ep01_s06_video",
+          "to": "gateway:ep01_s06_video",
+          "label": "同一份提示词和参数"
+        },
+        {
+          "from": "gateway:ep01_s06_video",
+          "to": "asset:ep01_s06_video",
+          "label": "生成结果保存"
+        }
+      ]
+    }
+  },
+  "version": 0.4
+}

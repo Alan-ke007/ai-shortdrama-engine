@@ -1,0 +1,15 @@
+[
+  {
+    "job_id": "ep01_s01_keyframe",
+    "url": "https://llm-api.net/v1/images/generations",
+    "method": "POST",
+    "api_key_env": "N1N_API_KEY",
+    "payload": {
+      "model": "gpt-image-2-c",
+      "prompt": "暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 清晨菜市场水果摊, 暖色阳光, 桌上摆满西瓜桃子葡萄, 小象讲解员, 西瓜, 小象站在西瓜筐边向镜头挥手, 字幕弹出“挑食物三步”, 轻快, 去市场挑食物，别只挑最大最亮的，记住这三步。",
+      "size": "1024x1024",
+      "quality": "low",
+      "format": "jpeg"
+    }
+  }
+]

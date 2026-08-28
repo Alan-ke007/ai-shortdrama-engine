@@ -1,0 +1,23 @@
+{
+  "status": "ok",
+  "jobs_total": 1,
+  "jobs_completed": 1,
+  "records": [
+    {
+      "job_id": "ep01_s01_keyframe",
+      "stage": "keyframe",
+      "status": "submitted",
+      "remote_id": "timeout:ep01_s01_keyframe",
+      "asset_target": "assets/keyframes/ep01_s01_keyframe.png",
+      "adapter_result": {
+        "job_id": "ep01_s01_keyframe",
+        "status": "submitted",
+        "assets": [],
+        "raw": {
+          "remote_id": "timeout:ep01_s01_keyframe"
+        },
+        "remote_id": "timeout:ep01_s01_keyframe"
+      }
+    }
+  ]
+}

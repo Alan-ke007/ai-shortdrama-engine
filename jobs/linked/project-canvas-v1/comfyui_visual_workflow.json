@@ -1,0 +1,538 @@
+{
+  "last_node_id": 15,
+  "last_link_id": 0,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "Note",
+      "pos": [
+        -420,
+        0
+      ],
+      "size": [
+        320,
+        150
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "codex_dialogue",
+        "codex_node_type": "CodexDialogue",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "Codex 对话入口\ntype: CodexDialogue\nnext: shot:s01 (整理成镜头状态) | shot:s02 (整理成镜头状态)"
+      ],
+      "color": "#23395d",
+      "bgcolor": "#dbeafe"
+    },
+    {
+      "id": 2,
+      "type": "Note",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        340,
+        190
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "shot:s01",
+        "codex_node_type": "ShotState",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "镜头 s01\ntype: ShotState\nscene: 便利店门口\naction: 低头看手机后抬头\nemotion: 压抑\nnext: comfy:ep01_s01_keyframe (可视化流程) | comfy:ep01_s01_video (可视化流程)"
+      ],
+      "color": "#3b3b1f",
+      "bgcolor": "#fef3c7"
+    },
+    {
+      "id": 3,
+      "type": "Note",
+      "pos": [
+        420,
+        0
+      ],
+      "size": [
+        390,
+        170
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "comfy:ep01_s01_keyframe",
+        "codex_node_type": "ComfyUICanvas",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "ComfyUI 画布: ep01_s01_keyframe\ntype: ComfyUICanvas\nstage: keyframe\nprompt: realistic, 便利店门口, 女主, 低头看手机后抬头, 压抑\nasset_target: assets/keyframes/ep01_s01_keyframe.jpg\nnext: gateway:ep01_s01_keyframe (同一份提示词和参数)"
+      ],
+      "color": "#1f3a2e",
+      "bgcolor": "#dcfce7"
+    },
+    {
+      "id": 4,
+      "type": "Note",
+      "pos": [
+        880,
+        0
+      ],
+      "size": [
+        390,
+        170
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "gateway:ep01_s01_keyframe",
+        "codex_node_type": "GatewayModelRequest",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "中转站模型: gpt-image-2-c\ntype: GatewayModelRequest\nmodel_profile: cheap-test\nmodel: gpt-image-2-c\nendpoint: /images/generations\nurl: https://llm-api.net/v1/images/generations\nnext: asset:ep01_s01_keyframe (生成结果保存)"
+      ],
+      "color": "#3a2448",
+      "bgcolor": "#f3e8ff"
+    },
+    {
+      "id": 5,
+      "type": "Note",
+      "pos": [
+        1340,
+        0
+      ],
+      "size": [
+        340,
+        130
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "asset:ep01_s01_keyframe",
+        "codex_node_type": "AssetTarget",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "assets/keyframes/ep01_s01_keyframe.jpg\ntype: AssetTarget\noutput_type: image"
+      ],
+      "color": "#422006",
+      "bgcolor": "#ffedd5"
+    },
+    {
+      "id": 6,
+      "type": "Note",
+      "pos": [
+        460,
+        170
+      ],
+      "size": [
+        390,
+        170
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "comfy:ep01_s01_video",
+        "codex_node_type": "ComfyUICanvas",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "ComfyUI 画布: ep01_s01_video\ntype: ComfyUICanvas\nstage: video\nprompt: realistic, 便利店门口, 女主, 低头看手机后抬头, 压抑\nasset_target: assets/videos/ep01_s01_video.mp4\nnext: gateway:ep01_s01_video (同一份提示词和参数)"
+      ],
+      "color": "#1f3a2e",
+      "bgcolor": "#dcfce7"
+    },
+    {
+      "id": 7,
+      "type": "Note",
+      "pos": [
+        880,
+        170
+      ],
+      "size": [
+        390,
+        170
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "gateway:ep01_s01_video",
+        "codex_node_type": "GatewayModelRequest",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "中转站模型: happyhorse-1.1-i2v\ntype: GatewayModelRequest\nmodel_profile: cheap-test\nmodel: happyhorse-1.1-i2v\nendpoint: /responses\nurl: https://llm-api.net/v1/responses\nnext: asset:ep01_s01_video (生成结果保存)"
+      ],
+      "color": "#3a2448",
+      "bgcolor": "#f3e8ff"
+    },
+    {
+      "id": 8,
+      "type": "Note",
+      "pos": [
+        1340,
+        170
+      ],
+      "size": [
+        340,
+        130
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "asset:ep01_s01_video",
+        "codex_node_type": "AssetTarget",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "assets/videos/ep01_s01_video.mp4\ntype: AssetTarget\noutput_type: video"
+      ],
+      "color": "#422006",
+      "bgcolor": "#ffedd5"
+    },
+    {
+      "id": 9,
+      "type": "Note",
+      "pos": [
+        0,
+        360
+      ],
+      "size": [
+        340,
+        190
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "shot:s02",
+        "codex_node_type": "ShotState",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "镜头 s02\ntype: ShotState\nscene: 街边夜景\naction: 对视停顿\nemotion: 紧张\nnext: comfy:ep01_s02_keyframe (可视化流程) | comfy:ep01_s02_video (可视化流程)"
+      ],
+      "color": "#3b3b1f",
+      "bgcolor": "#fef3c7"
+    },
+    {
+      "id": 10,
+      "type": "Note",
+      "pos": [
+        420,
+        360
+      ],
+      "size": [
+        390,
+        170
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "comfy:ep01_s02_keyframe",
+        "codex_node_type": "ComfyUICanvas",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "ComfyUI 画布: ep01_s02_keyframe\ntype: ComfyUICanvas\nstage: keyframe\nprompt: realistic, 街边夜景, 女主, 男主, 对视停顿, 紧张\nasset_target: assets/keyframes/ep01_s02_keyframe.jpg\nnext: gateway:ep01_s02_keyframe (同一份提示词和参数)"
+      ],
+      "color": "#1f3a2e",
+      "bgcolor": "#dcfce7"
+    },
+    {
+      "id": 11,
+      "type": "Note",
+      "pos": [
+        880,
+        360
+      ],
+      "size": [
+        390,
+        170
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "gateway:ep01_s02_keyframe",
+        "codex_node_type": "GatewayModelRequest",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "中转站模型: gpt-image-2-c\ntype: GatewayModelRequest\nmodel_profile: cheap-test\nmodel: gpt-image-2-c\nendpoint: /images/generations\nurl: https://llm-api.net/v1/images/generations\nnext: asset:ep01_s02_keyframe (生成结果保存)"
+      ],
+      "color": "#3a2448",
+      "bgcolor": "#f3e8ff"
+    },
+    {
+      "id": 12,
+      "type": "Note",
+      "pos": [
+        1340,
+        360
+      ],
+      "size": [
+        340,
+        130
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "asset:ep01_s02_keyframe",
+        "codex_node_type": "AssetTarget",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "assets/keyframes/ep01_s02_keyframe.jpg\ntype: AssetTarget\noutput_type: image"
+      ],
+      "color": "#422006",
+      "bgcolor": "#ffedd5"
+    },
+    {
+      "id": 13,
+      "type": "Note",
+      "pos": [
+        460,
+        530
+      ],
+      "size": [
+        390,
+        170
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "comfy:ep01_s02_video",
+        "codex_node_type": "ComfyUICanvas",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "ComfyUI 画布: ep01_s02_video\ntype: ComfyUICanvas\nstage: video\nprompt: realistic, 街边夜景, 女主, 男主, 对视停顿, 紧张\nasset_target: assets/videos/ep01_s02_video.mp4\nnext: gateway:ep01_s02_video (同一份提示词和参数)"
+      ],
+      "color": "#1f3a2e",
+      "bgcolor": "#dcfce7"
+    },
+    {
+      "id": 14,
+      "type": "Note",
+      "pos": [
+        880,
+        530
+      ],
+      "size": [
+        390,
+        170
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "gateway:ep01_s02_video",
+        "codex_node_type": "GatewayModelRequest",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "中转站模型: happyhorse-1.1-i2v\ntype: GatewayModelRequest\nmodel_profile: cheap-test\nmodel: happyhorse-1.1-i2v\nendpoint: /responses\nurl: https://llm-api.net/v1/responses\nnext: asset:ep01_s02_video (生成结果保存)"
+      ],
+      "color": "#3a2448",
+      "bgcolor": "#f3e8ff"
+    },
+    {
+      "id": 15,
+      "type": "Note",
+      "pos": [
+        1340,
+        530
+      ],
+      "size": [
+        340,
+        130
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "codex_node_id": "asset:ep01_s02_video",
+        "codex_node_type": "AssetTarget",
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "assets/videos/ep01_s02_video.mp4\ntype: AssetTarget\noutput_type: video"
+      ],
+      "color": "#422006",
+      "bgcolor": "#ffedd5"
+    }
+  ],
+  "links": [],
+  "groups": [
+    {
+      "title": "Codex Project: demo_short_drama_engine",
+      "bounding": [
+        -520,
+        -90,
+        2300,
+        1200
+      ],
+      "color": "#94a3b8",
+      "font_size": 24
+    },
+    {
+      "title": "Shot s01",
+      "bounding": [
+        -40,
+        -50,
+        1780,
+        310
+      ],
+      "color": "#64748b",
+      "font_size": 18
+    },
+    {
+      "title": "Shot s02",
+      "bounding": [
+        -40,
+        310,
+        1780,
+        310
+      ],
+      "color": "#64748b",
+      "font_size": 18
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.75,
+      "offset": [
+        120,
+        100
+      ]
+    },
+    "codex_canvas": {
+      "kind": "codex_comfyui_gateway_link",
+      "project": {
+        "name": "demo_short_drama_engine",
+        "aspect_ratio": "9:16",
+        "style": "realistic"
+      },
+      "edges": [
+        {
+          "from": "codex_dialogue",
+          "to": "shot:s01",
+          "label": "整理成镜头状态"
+        },
+        {
+          "from": "shot:s01",
+          "to": "comfy:ep01_s01_keyframe",
+          "label": "可视化流程"
+        },
+        {
+          "from": "comfy:ep01_s01_keyframe",
+          "to": "gateway:ep01_s01_keyframe",
+          "label": "同一份提示词和参数"
+        },
+        {
+          "from": "gateway:ep01_s01_keyframe",
+          "to": "asset:ep01_s01_keyframe",
+          "label": "生成结果保存"
+        },
+        {
+          "from": "shot:s01",
+          "to": "comfy:ep01_s01_video",
+          "label": "可视化流程"
+        },
+        {
+          "from": "comfy:ep01_s01_video",
+          "to": "gateway:ep01_s01_video",
+          "label": "同一份提示词和参数"
+        },
+        {
+          "from": "gateway:ep01_s01_video",
+          "to": "asset:ep01_s01_video",
+          "label": "生成结果保存"
+        },
+        {
+          "from": "codex_dialogue",
+          "to": "shot:s02",
+          "label": "整理成镜头状态"
+        },
+        {
+          "from": "shot:s02",
+          "to": "comfy:ep01_s02_keyframe",
+          "label": "可视化流程"
+        },
+        {
+          "from": "comfy:ep01_s02_keyframe",
+          "to": "gateway:ep01_s02_keyframe",
+          "label": "同一份提示词和参数"
+        },
+        {
+          "from": "gateway:ep01_s02_keyframe",
+          "to": "asset:ep01_s02_keyframe",
+          "label": "生成结果保存"
+        },
+        {
+          "from": "shot:s02",
+          "to": "comfy:ep01_s02_video",
+          "label": "可视化流程"
+        },
+        {
+          "from": "comfy:ep01_s02_video",
+          "to": "gateway:ep01_s02_video",
+          "label": "同一份提示词和参数"
+        },
+        {
+          "from": "gateway:ep01_s02_video",
+          "to": "asset:ep01_s02_video",
+          "label": "生成结果保存"
+        }
+      ]
+    }
+  },
+  "version": 0.4
+}

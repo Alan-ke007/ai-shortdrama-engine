@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>短剧导演工作台</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">SD</span>
+        <div>
+          <strong id="project-name">短剧项目</strong>
+          <span id="project-meta">导演工作台</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="save-state" id="save-state">载入中</span>
+        <button class="button primary" id="save-button">保存修改</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="rail">
+        <section class="rail-section">
+          <p class="eyebrow">项目</p>
+          <label>项目名称<input id="input-project-name" type="text"></label>
+          <div class="field-row">
+            <label>画幅<select id="input-aspect"><option>9:16</option><option>16:9</option><option>1:1</option></select></label>
+            <label>语言<select id="input-language"><option value="zh">中文</option><option value="en">English</option></select></label>
+          </div>
+          <label>整体风格<input id="input-style" type="text"></label>
+          <label>默认模型<select id="input-profile"></select></label>
+        </section>
+
+        <section class="rail-section outline-section">
+          <div class="section-heading"><p class="eyebrow">故事</p><button class="text-button" id="add-character">添加角色</button></div>
+          <label>标题<input id="input-title" type="text"></label>
+          <label>故事方向<textarea id="input-premise" rows="4"></textarea></label>
+          <label>剧情梗概<textarea id="input-outline" rows="9"></textarea></label>
+        </section>
+
+        <section class="rail-section characters-section">
+          <p class="eyebrow">角色参考</p>
+          <div id="characters-list" class="characters-list"></div>
+        </section>
+      </aside>
+
+      <section class="shots-panel">
+        <div class="panel-topline">
+          <div><p class="eyebrow">分镜</p><h1>镜头清单</h1></div>
+          <button class="button" id="add-shot">添加分镜</button>
+        </div>
+        <div id="shot-list" class="shot-list"></div>
+      </section>
+
+      <aside class="detail-panel">
+        <div id="empty-selection" class="empty-state">选择一条分镜查看详细内容</div>
+        <div id="shot-editor" hidden>
+          <div class="detail-title-row">
+            <div><p class="eyebrow" id="selected-shot-eyebrow">分镜</p><h2 id="selected-shot-title">镜头</h2></div>
+            <button class="icon-button" id="delete-shot" title="删除分镜" aria-label="删除分镜">X</button>
+          </div>
+          <div class="status-row">
+            <select id="input-shot-status"><option value="draft">草稿</option><option value="ready">待生成</option><option value="needs_review">待审阅</option><option value="approved">已通过</option></select>
+            <select id="input-review-state"><option value="unreviewed">未审阅</option><option value="changes_requested">需要修改</option><option value="approved">画面通过</option></select>
+          </div>
+          <label>场景<input id="input-scene" type="text"></label>
+          <label>画面动作<textarea id="input-action" rows="3"></textarea></label>
+          <label>台词<textarea id="input-dialogue" rows="2"></textarea></label>
+          <label>情绪<input id="input-emotion" type="text"></label>
+          <div class="field-row">
+            <label>时长<input id="input-duration" type="number" min="1" max="60"></label>
+            <label>景别<select id="input-shot-type"><option value="close_up">特写</option><option value="medium_shot">中景</option><option value="wide_shot">全景</option></select></label>
+          </div>
+          <div class="field-row">
+            <label>输出<select id="input-output-type"><option value="video">视频</option><option value="image">图片</option></select></label>
+            <label>模型<select id="input-shot-profile"></select></label>
+          </div>
+          <fieldset><legend>出镜角色</legend><div id="shot-character-picker" class="checkbox-list"></div></fieldset>
+          <label class="toggle"><input id="input-reference-lock" type="checkbox"><span>锁定当前参考资产</span></label>
+          <div class="generation-actions">
+            <button class="button primary" id="queue-keyframe">生成关键帧</button>
+            <button class="button" id="queue-video">生成视频</button>
+          </div>
+          <p class="hint">生成任务会进入本地队列；确认画面后再保留为参考版本。</p>
+          <section class="asset-section">
+            <div class="section-heading"><div><p class="eyebrow">资产版本</p><h2>镜头结果</h2></div><button class="text-button" id="refresh-results">刷新</button></div>
+            <div id="asset-versions" class="asset-versions"></div>
+          </section>
+        </div>
+
+        <section class="review-section">
+          <div class="section-heading"><div><p class="eyebrow">审核</p><h2>反馈与任务</h2></div><span id="queue-count" class="count">0</span></div>
+          <label>反馈内容<textarea id="new-note" rows="3" placeholder="例如：台词改为更克制，镜头不要出现手机。"></textarea></label>
+          <button class="button" id="add-note">记录反馈</button>
+          <div id="notes-list" class="notes-list"></div>
+          <div id="jobs-list" class="jobs-list"></div>
+        </section>
+      </aside>
+    </main>
+    <template id="character-template">
+      <article class="character-item">
+        <div><strong class="character-name"></strong><span class="character-role"></span></div>
+        <label>名称<input class="character-name-input" type="text"></label>
+        <label>定位<input class="character-role-input" type="text"></label>
+        <label>形象<input class="character-appearance-input" type="text"></label>
+        <label class="toggle"><input class="character-lock" type="checkbox"><span>锁定形象参考</span></label>
+      </article>
+    </template>
+    <script src="/app.js"></script>
+  </body>
+</html>

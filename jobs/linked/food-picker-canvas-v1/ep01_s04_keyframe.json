@@ -1,0 +1,32 @@
+{
+  "job_id": "ep01_s04_keyframe",
+  "shot_id": "s04",
+  "episode": "ep01",
+  "stage": "keyframe",
+  "template": "text_to_image",
+  "provider": "model_gateway",
+  "model_profile": "cheap-test",
+  "model": "gpt-image-2-c",
+  "request_style": "images_generations",
+  "endpoint": "/images/generations",
+  "prompt": "暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 菜市场摊前, 小象靠近水果闻气味, 小象讲解员, 小象闻到清香点头, 闻到坏味道摇头, 机灵, 第三闻味道。正常清香最好；酸味、酒味明显，说明已经不新鲜。",
+  "negative_prompt": "low quality, blurry, deformed, extra limbs, bad anatomy",
+  "output_type": "image",
+  "duration_sec": 5,
+  "characters": [
+    "food_guide"
+  ],
+  "scene": "菜市场摊前, 小象靠近水果闻气味",
+  "action": "小象闻到清香点头, 闻到坏味道摇头",
+  "emotion": "机灵",
+  "reference_assets": [],
+  "asset_target": "assets/keyframes/ep01_s04_keyframe.jpg",
+  "depends_on": [],
+  "status": "queued",
+  "result_endpoint": null,
+  "generation_options": {
+    "n": 1,
+    "quality": "low",
+    "format": "jpeg"
+  }
+}

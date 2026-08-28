@@ -1,0 +1,46 @@
+{
+  "template_name": "image_to_video",
+  "kind": "video",
+  "description": "ComfyUI template for turning a keyframe into a video request bundle.",
+  "bindings": {
+    "input_image": "assets/keyframes/ep01_s06_keyframe.jpg",
+    "motion_prompt": "暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 收尾镜头, 小象把少量新鲜食物放进购物篮, 小象讲解员, 小象举起购物篮, 屏幕出现总结字幕“看颜色 摸状态 闻味道”, 温暖, 买肉鱼也一样，先看色泽再闻气味，别被灯光骗。最后按当天饭量买，少囤一点，更新鲜，也更省钱。",
+    "duration_sec": 5,
+    "seed": "ep01_s06_video",
+    "asset_target": "assets/videos/ep01_s06_video.mp4"
+  },
+  "nodes": [
+    {
+      "id": "load_image",
+      "type": "Load Image",
+      "inputs": {
+        "image": "assets/keyframes/ep01_s06_keyframe.jpg"
+      }
+    },
+    {
+      "id": "motion_prompt",
+      "type": "Prompt Builder",
+      "inputs": {
+        "text": "暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 收尾镜头, 小象把少量新鲜食物放进购物篮, 小象讲解员, 小象举起购物篮, 屏幕出现总结字幕“看颜色 摸状态 闻味道”, 温暖, 买肉鱼也一样，先看色泽再闻气味，别被灯光骗。最后按当天饭量买，少囤一点，更新鲜，也更省钱。"
+      }
+    },
+    {
+      "id": "save_video",
+      "type": "Save Video",
+      "inputs": {
+        "filename": "assets/videos/ep01_s06_video.mp4"
+      }
+    }
+  ],
+  "meta": {
+    "job_id": "ep01_s06_video",
+    "template": "image_to_video",
+    "provider": "model_gateway",
+    "model_profile": "cheap-test",
+    "model": "happyhorse-1.1-i2v",
+    "request_style": "responses",
+    "endpoint": "/responses",
+    "result_endpoint": "/responses/{id}",
+    "generation_options": {}
+  }
+}

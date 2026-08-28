@@ -1,0 +1,58 @@
+{
+  "template_name": "text_to_image",
+  "kind": "image",
+  "description": "ComfyUI template for character or scene images.",
+  "bindings": {
+    "prompt": "暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 水果摊特写, 桃子葡萄和叶菜自然摆放, 小象讲解员, 小象指向颜色自然的水果和发蔫的叶菜做对比, 认真, 第一看颜色。新鲜蔬果颜色自然、有光泽；发暗、发蔫的先放下。",
+    "negative_prompt": "low quality, blurry, deformed, extra limbs, bad anatomy",
+    "seed": "ep01_s02_keyframe",
+    "width": 1024,
+    "height": 1536,
+    "asset_target": "assets/keyframes/ep01_s02_keyframe.jpg"
+  },
+  "nodes": [
+    {
+      "id": "load_checkpoint",
+      "type": "Load Checkpoint",
+      "inputs": {
+        "ckpt_name": "cheap-test"
+      }
+    },
+    {
+      "id": "text_encode",
+      "type": "CLIP Text Encode",
+      "inputs": {
+        "text": "暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 水果摊特写, 桃子葡萄和叶菜自然摆放, 小象讲解员, 小象指向颜色自然的水果和发蔫的叶菜做对比, 认真, 第一看颜色。新鲜蔬果颜色自然、有光泽；发暗、发蔫的先放下。"
+      }
+    },
+    {
+      "id": "negative_encode",
+      "type": "CLIP Text Encode",
+      "inputs": {
+        "text": "low quality, blurry, deformed, extra limbs, bad anatomy"
+      }
+    },
+    {
+      "id": "save_image",
+      "type": "Save Image",
+      "inputs": {
+        "filename_prefix": "assets/keyframes/ep01_s02_keyframe.jpg"
+      }
+    }
+  ],
+  "meta": {
+    "job_id": "ep01_s02_keyframe",
+    "template": "text_to_image",
+    "provider": "model_gateway",
+    "model_profile": "cheap-test",
+    "model": "gpt-image-2-c",
+    "request_style": "images_generations",
+    "endpoint": "/images/generations",
+    "result_endpoint": null,
+    "generation_options": {
+      "n": 1,
+      "quality": "low",
+      "format": "jpeg"
+    }
+  }
+}

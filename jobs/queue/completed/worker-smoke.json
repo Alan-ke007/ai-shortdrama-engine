@@ -1,0 +1,7 @@
+{
+  "id": "worker-smoke",
+  "adapter": "placeholder",
+  "model_profile": "cheap-test",
+  "only_job": "ep01_s01_keyframe",
+  "out": "jobs/worker/worker-smoke"
+}

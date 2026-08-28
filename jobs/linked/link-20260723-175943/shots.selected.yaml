@@ -1,0 +1,12 @@
+- id: s01
+  episode: ep01
+  scene: 便利店门口
+  characters:
+    - hero_01
+  duration_sec: 5
+  action: 低头看手机后抬头
+  emotion: 压抑
+  shot_type: close_up
+  output_type: video
+  model_profile: n1n-gpt-image
+  reference_assets: []

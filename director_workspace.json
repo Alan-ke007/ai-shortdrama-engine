@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "revision": 2,
+  "updated_at": "2026-07-24T08:50:00+08:00",
+  "project": {
+    "name": "food_picker_tips_30s",
+    "language": "zh",
+    "aspect_ratio": "9:16",
+    "style": "暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮",
+    "model_profile": "cheap-test",
+    "generation": {
+      "image_provider": "model_gateway",
+      "video_provider": "model_gateway",
+      "retry_limit": 2,
+      "save_versions": true
+    },
+    "comfyui": {
+      "enabled": true,
+      "base_url": "http://127.0.0.1:8188",
+      "client_id": "food_picker_tips_30s",
+      "submit_path": "/prompt"
+    },
+    "model_gateway": {
+      "base_url": "https://llm-api.net/v1",
+      "api_key_env": "N1N_API_KEY",
+      "profiles_file": "model_profiles.yaml",
+      "timeout_sec": 120,
+      "poll_interval_sec": 3,
+      "poll_attempts": 0
+    },
+    "paths": {
+      "assets_dir": "assets",
+      "jobs_dir": "jobs",
+      "workflows_dir": "workflow_templates"
+    }
+  },
+  "script": {
+    "title": "30秒挑食物小常识",
+    "premise": "一个软萌小象在菜市场用三步法讲解怎么挑新鲜食物，并用西瓜做例子。",
+    "outline": "开场抛出问题：挑食物别只看大小和亮度。\n三步口诀：看颜色、摸状态、闻味道。\n西瓜例子：纹路、瓜脐、拍声。\n结尾提醒：按当天饭量买，少囤更新鲜。"
+  },
+  "characters": [
+    {
+      "id": "food_guide",
+      "name": "小象讲解员",
+      "role": "host",
+      "appearance": "白色软萌小象, 绿色耳朵, 戴小金冠, 脖子有绿色叶子围饰, 3D卡通质感, 表情机灵可爱",
+      "constraints": [
+        "始终保持同一只小象角色",
+        "保持白色身体和绿色耳朵",
+        "不能变成真人或其他动物"
+      ],
+      "locked_reference": false
+    },
+    {
+      "id": "watermelon",
+      "name": "西瓜",
+      "role": "example_food",
+      "appearance": "新鲜圆西瓜, 深浅绿色纹路清晰, 表皮带水珠, 可做拟人表情",
+      "constraints": [
+        "纹路清晰自然",
+        "果蒂和瓜脐细节要明显"
+      ],
+      "locked_reference": false
+    }
+  ],
+  "shots": [
+    {
+      "id": "s01",
+      "episode": "ep01",
+      "scene": "清晨菜市场水果摊, 暖色阳光, 桌上摆满西瓜桃子葡萄",
+      "characters": [
+        "food_guide",
+        "watermelon"
+      ],
+      "duration_sec": 5,
+      "action": "小象站在西瓜筐边向镜头挥手, 字幕弹出“挑食物三步”",
+      "emotion": "轻快",
+      "dialogue": "去市场挑食物，别只挑最大最亮的，记住这三步。",
+      "shot_type": "opening_wide",
+      "output_type": "video",
+      "model_profile": "cheap-test",
+      "reference_assets": [],
+      "status": "draft",
+      "review_state": "unreviewed",
+      "selected_asset_version": null,
+      "reference_locked": false
+    },
+    {
+      "id": "s02",
+      "episode": "ep01",
+      "scene": "水果摊特写, 桃子葡萄和叶菜自然摆放",
+      "characters": [
+        "food_guide"
+      ],
+      "duration_sec": 5,
+      "action": "小象指向颜色自然的水果和发蔫的叶菜做对比",
+      "emotion": "认真",
+      "dialogue": "第一看颜色。新鲜蔬果颜色自然、有光泽；发暗、发蔫的先放下。",
+      "shot_type": "food_close_up",
+      "output_type": "video",
+      "model_profile": "cheap-test",
+      "reference_assets": [],
+      "status": "draft",
+      "review_state": "unreviewed",
+      "selected_asset_version": null,
+      "reference_locked": false
+    },
+    {
+      "id": "s03",
+      "episode": "ep01",
+      "scene": "摊位木桌上, 一颗叶菜和两个水果放在一起",
+      "characters": [
+        "food_guide"
+      ],
+      "duration_sec": 5,
+      "action": "小象轻轻按水果, 再扶起挺直的叶菜",
+      "emotion": "讲解",
+      "dialogue": "第二摸状态。叶菜要挺，水果有弹性；表皮破损、发软的别选。",
+      "shot_type": "hand_demo",
+      "output_type": "video",
+      "model_profile": "cheap-test",
+      "reference_assets": [],
+      "status": "draft",
+      "review_state": "unreviewed",
+      "selected_asset_version": null,
+      "reference_locked": false
+    },
+    {
+      "id": "s04",
+      "episode": "ep01",
+      "scene": "菜市场摊前, 小象靠近水果闻气味",
+      "characters": [
+        "food_guide"
+      ],
+      "duration_sec": 5,
+      "action": "小象闻到清香点头, 闻到坏味道摇头",
+      "emotion": "机灵",
+      "dialogue": "第三闻味道。正常清香最好；酸味、酒味明显，说明已经不新鲜。",
+      "shot_type": "medium_close",
+      "output_type": "video",
+      "model_profile": "cheap-test",
+      "reference_assets": [],
+      "status": "draft",
+      "review_state": "unreviewed",
+      "selected_asset_version": null,
+      "reference_locked": false
+    },
+    {
+      "id": "s05",
+      "episode": "ep01",
+      "scene": "两个西瓜并排特写, 瓜脐和纹路清楚",
+      "characters": [
+        "food_guide",
+        "watermelon"
+      ],
+      "duration_sec": 5,
+      "action": "小象站在西瓜上, 镜头推近瓜脐和纹路, 轻拍西瓜",
+      "emotion": "活泼",
+      "dialogue": "挑西瓜看纹路清晰、瓜脐小，轻拍声音清脆，通常更稳。",
+      "shot_type": "macro_demo",
+      "output_type": "video",
+      "model_profile": "cheap-test",
+      "reference_assets": [],
+      "status": "draft",
+      "review_state": "unreviewed",
+      "selected_asset_version": null,
+      "reference_locked": false
+    },
+    {
+      "id": "s06",
+      "episode": "ep01",
+      "scene": "收尾镜头, 小象把少量新鲜食物放进购物篮",
+      "characters": [
+        "food_guide"
+      ],
+      "duration_sec": 5,
+      "action": "小象举起购物篮, 屏幕出现总结字幕“看颜色 摸状态 闻味道”",
+      "emotion": "温暖",
+      "dialogue": "买肉鱼也一样，先看色泽再闻气味，别被灯光骗。最后按当天饭量买，少囤一点，更新鲜，也更省钱。",
+      "shot_type": "ending_summary",
+      "output_type": "video",
+      "model_profile": "cheap-test",
+      "reference_assets": [],
+      "status": "draft",
+      "review_state": "unreviewed",
+      "selected_asset_version": null,
+      "reference_locked": false
+    }
+  ],
+  "review_notes": [],
+  "render_jobs": [],
+  "asset_versions": []
+}

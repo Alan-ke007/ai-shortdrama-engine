@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "jobs_total": 1,
+  "jobs_completed": 0,
+  "records": [
+    {
+      "job_id": "ep01_s01_keyframe",
+      "stage": "keyframe",
+      "status": "failed",
+      "remote_id": "offline:ep01_s01_keyframe",
+      "asset_target": "assets/keyframes/ep01_s01_keyframe.jpg",
+      "saved_assets": [],
+      "adapter_result": {
+        "job_id": "ep01_s01_keyframe",
+        "status": "failed",
+        "assets": [],
+        "raw": {
+          "error": "Remote end closed connection without response",
+          "kind": "network"
+        },
+        "remote_id": "offline:ep01_s01_keyframe"
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "worker-smoke",
+  "status": "completed",
+  "returncode": 0,
+  "out": "jobs/worker/worker-smoke",
+  "log": "jobs/worker/worker-smoke/worker.log"
+}

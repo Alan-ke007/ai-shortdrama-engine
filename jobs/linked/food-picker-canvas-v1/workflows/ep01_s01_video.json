@@ -1,0 +1,46 @@
+{
+  "template_name": "image_to_video",
+  "kind": "video",
+  "description": "ComfyUI template for turning a keyframe into a video request bundle.",
+  "bindings": {
+    "input_image": "assets/keyframes/ep01_s01_keyframe.jpg",
+    "motion_prompt": "暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 清晨菜市场水果摊, 暖色阳光, 桌上摆满西瓜桃子葡萄, 小象讲解员, 西瓜, 小象站在西瓜筐边向镜头挥手, 字幕弹出“挑食物三步”, 轻快, 去市场挑食物，别只挑最大最亮的，记住这三步。",
+    "duration_sec": 5,
+    "seed": "ep01_s01_video",
+    "asset_target": "assets/videos/ep01_s01_video.mp4"
+  },
+  "nodes": [
+    {
+      "id": "load_image",
+      "type": "Load Image",
+      "inputs": {
+        "image": "assets/keyframes/ep01_s01_keyframe.jpg"
+      }
+    },
+    {
+      "id": "motion_prompt",
+      "type": "Prompt Builder",
+      "inputs": {
+        "text": "暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 清晨菜市场水果摊, 暖色阳光, 桌上摆满西瓜桃子葡萄, 小象讲解员, 西瓜, 小象站在西瓜筐边向镜头挥手, 字幕弹出“挑食物三步”, 轻快, 去市场挑食物，别只挑最大最亮的，记住这三步。"
+      }
+    },
+    {
+      "id": "save_video",
+      "type": "Save Video",
+      "inputs": {
+        "filename": "assets/videos/ep01_s01_video.mp4"
+      }
+    }
+  ],
+  "meta": {
+    "job_id": "ep01_s01_video",
+    "template": "image_to_video",
+    "provider": "model_gateway",
+    "model_profile": "cheap-test",
+    "model": "happyhorse-1.1-i2v",
+    "request_style": "responses",
+    "endpoint": "/responses",
+    "result_endpoint": "/responses/{id}",
+    "generation_options": {}
+  }
+}

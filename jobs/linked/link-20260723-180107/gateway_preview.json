@@ -1,0 +1,15 @@
+{
+  "ep01_s02_keyframe": {
+    "url": "https://llm-api.net/v1/images/generations",
+    "method": "POST",
+    "api_key_env": "N1N_API_KEY",
+    "payload": {
+      "model": "gpt-image-2-c",
+      "prompt": "realistic, 街边夜景, 女主, 男主, 对视停顿, 紧张",
+      "size": "1024x1024",
+      "n": 1,
+      "quality": "low",
+      "format": "jpeg"
+    }
+  }
+}

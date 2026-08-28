@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "jobs_total": 4,
+  "jobs_completed": 4,
+  "records": [
+    {
+      "job_id": "ep01_s01_keyframe",
+      "stage": "keyframe",
+      "status": "succeeded",
+      "remote_id": "placeholder:ep01_s01_keyframe",
+      "asset_target": "assets/keyframes/ep01_s01_keyframe.png",
+      "adapter_result": {
+        "job_id": "ep01_s01_keyframe",
+        "status": "succeeded",
+        "assets": [],
+        "raw": {
+          "remote_id": "placeholder:ep01_s01_keyframe"
+        }
+      }
+    },
+    {
+      "job_id": "ep01_s01_video",
+      "stage": "video",
+      "status": "succeeded",
+      "remote_id": "placeholder:ep01_s01_video",
+      "asset_target": "assets/videos/ep01_s01_video.mp4",
+      "adapter_result": {
+        "job_id": "ep01_s01_video",
+        "status": "succeeded",
+        "assets": [],
+        "raw": {
+          "remote_id": "placeholder:ep01_s01_video"
+        }
+      }
+    },
+    {
+      "job_id": "ep01_s02_keyframe",
+      "stage": "keyframe",
+      "status": "succeeded",
+      "remote_id": "placeholder:ep01_s02_keyframe",
+      "asset_target": "assets/keyframes/ep01_s02_keyframe.png",
+      "adapter_result": {
+        "job_id": "ep01_s02_keyframe",
+        "status": "succeeded",
+        "assets": [],
+        "raw": {
+          "remote_id": "placeholder:ep01_s02_keyframe"
+        }
+      }
+    },
+    {
+      "job_id": "ep01_s02_video",
+      "stage": "video",
+      "status": "succeeded",
+      "remote_id": "placeholder:ep01_s02_video",
+      "asset_target": "assets/videos/ep01_s02_video.mp4",
+      "adapter_result": {
+        "job_id": "ep01_s02_video",
+        "status": "succeeded",
+        "assets": [],
+        "raw": {
+          "remote_id": "placeholder:ep01_s02_video"
+        }
+      }
+    }
+  ]
+}

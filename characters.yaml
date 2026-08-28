@@ -1,0 +1,16 @@
+- id: food_guide
+  name: 小象讲解员
+  role: host
+  appearance: 白色软萌小象, 绿色耳朵, 戴小金冠, 脖子有绿色叶子围饰, 3D卡通质感, 表情机灵可爱
+  constraints:
+    - 始终保持同一只小象角色
+    - 保持白色身体和绿色耳朵
+    - 不能变成真人或其他动物
+
+- id: watermelon
+  name: 西瓜
+  role: example_food
+  appearance: 新鲜圆西瓜, 深浅绿色纹路清晰, 表皮带水珠, 可做拟人表情
+  constraints:
+    - 纹路清晰自然
+    - 果蒂和瓜脐细节要明显

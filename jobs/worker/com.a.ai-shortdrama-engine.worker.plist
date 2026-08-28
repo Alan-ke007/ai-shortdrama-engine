@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.a.ai-shortdrama-engine.worker</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/python3</string>
+    <string>/Users/a./Documents/workspace/ai-shortdrama-engine/src/worker.py</string>
+    <string>--queue-dir</string>
+    <string>jobs/queue</string>
+    <string>--poll-interval</string>
+    <string>3</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/Users/a./Documents/workspace/ai-shortdrama-engine</string>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>/Users/a./Documents/workspace/ai-shortdrama-engine/jobs/worker/launchd.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/a./Documents/workspace/ai-shortdrama-engine/jobs/worker/launchd.error.log</string>
+</dict>
+</plist>

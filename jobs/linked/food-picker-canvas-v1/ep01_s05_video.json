@@ -1,0 +1,33 @@
+{
+  "job_id": "ep01_s05_video",
+  "shot_id": "s05",
+  "episode": "ep01",
+  "stage": "video",
+  "template": "image_to_video",
+  "provider": "model_gateway",
+  "model_profile": "cheap-test",
+  "model": "happyhorse-1.1-i2v",
+  "request_style": "responses",
+  "endpoint": "/responses",
+  "prompt": "暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 两个西瓜并排特写, 瓜脐和纹路清楚, 小象讲解员, 西瓜, 小象站在西瓜上, 镜头推近瓜脐和纹路, 轻拍西瓜, 活泼, 挑西瓜看纹路清晰、瓜脐小，轻拍声音清脆，通常更稳。",
+  "negative_prompt": "low quality, blurry, deformed, extra limbs, bad anatomy",
+  "output_type": "video",
+  "duration_sec": 5,
+  "characters": [
+    "food_guide",
+    "watermelon"
+  ],
+  "scene": "两个西瓜并排特写, 瓜脐和纹路清楚",
+  "action": "小象站在西瓜上, 镜头推近瓜脐和纹路, 轻拍西瓜",
+  "emotion": "活泼",
+  "reference_assets": [
+    "assets/keyframes/ep01_s05_keyframe.jpg"
+  ],
+  "asset_target": "assets/videos/ep01_s05_video.mp4",
+  "depends_on": [
+    "ep01_s05_keyframe"
+  ],
+  "status": "queued",
+  "result_endpoint": "/responses/{id}",
+  "generation_options": {}
+}

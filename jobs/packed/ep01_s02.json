@@ -1,0 +1,20 @@
+{
+  "job_id": "ep01_s02",
+  "shot_id": "s02",
+  "episode": "ep01",
+  "template": "image_to_video",
+  "provider": "tbd",
+  "prompt": "realistic, 街边夜景, 女主, 男主, 对视停顿, 紧张",
+  "negative_prompt": "low quality, blurry, deformed, extra limbs, bad anatomy",
+  "output_type": "video",
+  "duration_sec": 6,
+  "characters": [
+    "hero_01",
+    "hero_02"
+  ],
+  "scene": "街边夜景",
+  "action": "对视停顿",
+  "emotion": "紧张",
+  "reference_assets": [],
+  "status": "queued"
+}

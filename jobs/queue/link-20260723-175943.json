@@ -1,0 +1,7 @@
+{
+  "id": "link-20260723-175943",
+  "adapter": "model_gateway",
+  "model_profile": "cheap-test",
+  "shots": "jobs/linked/link-20260723-175943/shots.selected.yaml",
+  "out": "jobs/linked/link-20260723-175943/render"
+}

@@ -1,0 +1,57 @@
+{
+  "template_name": "text_to_image",
+  "kind": "image",
+  "description": "ComfyUI template for character or scene images.",
+  "bindings": {
+    "prompt": "暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 清晨菜市场水果摊, 暖色阳光, 桌上摆满西瓜桃子葡萄, 小象讲解员, 西瓜, 小象站在西瓜筐边向镜头挥手, 字幕弹出“挑食物三步”, 轻快, 去市场挑食物，别只挑最大最亮的，记住这三步。",
+    "negative_prompt": "low quality, blurry, deformed, extra limbs, bad anatomy",
+    "seed": "ep01_s01_keyframe",
+    "width": 1024,
+    "height": 1536,
+    "asset_target": "assets/keyframes/ep01_s01_keyframe.jpg"
+  },
+  "nodes": [
+    {
+      "id": "load_checkpoint",
+      "type": "Load Checkpoint",
+      "inputs": {
+        "ckpt_name": "cheap-test"
+      }
+    },
+    {
+      "id": "text_encode",
+      "type": "CLIP Text Encode",
+      "inputs": {
+        "text": "暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 清晨菜市场水果摊, 暖色阳光, 桌上摆满西瓜桃子葡萄, 小象讲解员, 西瓜, 小象站在西瓜筐边向镜头挥手, 字幕弹出“挑食物三步”, 轻快, 去市场挑食物，别只挑最大最亮的，记住这三步。"
+      }
+    },
+    {
+      "id": "negative_encode",
+      "type": "CLIP Text Encode",
+      "inputs": {
+        "text": "low quality, blurry, deformed, extra limbs, bad anatomy"
+      }
+    },
+    {
+      "id": "save_image",
+      "type": "Save Image",
+      "inputs": {
+        "filename_prefix": "assets/keyframes/ep01_s01_keyframe.jpg"
+      }
+    }
+  ],
+  "meta": {
+    "job_id": "ep01_s01_keyframe",
+    "template": "text_to_image",
+    "provider": "model_gateway",
+    "model_profile": "gpt-image-2-test",
+    "model": "gpt-image-2",
+    "request_style": "images_generations",
+    "endpoint": "/images/generations",
+    "result_endpoint": null,
+    "generation_options": {
+      "quality": "low",
+      "format": "jpeg"
+    }
+  }
+}

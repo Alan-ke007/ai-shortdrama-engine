@@ -1,0 +1,32 @@
+{
+  "template_name": "image_to_video",
+  "kind": "video",
+  "description": "ComfyUI template for turning a keyframe into a video request bundle.",
+  "bindings": {
+    "input_image": null,
+    "motion_prompt": "realistic, 便利店门口, 女主, 低头看手机后抬头, 压抑",
+    "duration_sec": 5,
+    "seed": "ep01_s01"
+  },
+  "nodes": [
+    {
+      "id": "load_image",
+      "type": "Load Image",
+      "inputs": {
+        "image": null
+      }
+    },
+    {
+      "id": "motion_prompt",
+      "type": "Prompt Builder",
+      "inputs": {
+        "text": "realistic, 便利店门口, 女主, 低头看手机后抬头, 压抑"
+      }
+    }
+  ],
+  "meta": {
+    "job_id": "ep01_s01",
+    "template": "image_to_video",
+    "provider": "tbd"
+  }
+}

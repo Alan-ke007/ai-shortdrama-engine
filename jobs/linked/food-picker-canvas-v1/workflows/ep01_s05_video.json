@@ -1,0 +1,46 @@
+{
+  "template_name": "image_to_video",
+  "kind": "video",
+  "description": "ComfyUI template for turning a keyframe into a video request bundle.",
+  "bindings": {
+    "input_image": "assets/keyframes/ep01_s05_keyframe.jpg",
+    "motion_prompt": "暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 两个西瓜并排特写, 瓜脐和纹路清楚, 小象讲解员, 西瓜, 小象站在西瓜上, 镜头推近瓜脐和纹路, 轻拍西瓜, 活泼, 挑西瓜看纹路清晰、瓜脐小，轻拍声音清脆，通常更稳。",
+    "duration_sec": 5,
+    "seed": "ep01_s05_video",
+    "asset_target": "assets/videos/ep01_s05_video.mp4"
+  },
+  "nodes": [
+    {
+      "id": "load_image",
+      "type": "Load Image",
+      "inputs": {
+        "image": "assets/keyframes/ep01_s05_keyframe.jpg"
+      }
+    },
+    {
+      "id": "motion_prompt",
+      "type": "Prompt Builder",
+      "inputs": {
+        "text": "暖色菜市场, 3D可爱小象讲解员, 食物特写, 生活小常识短视频, 黄色大字幕, 干净明亮, 两个西瓜并排特写, 瓜脐和纹路清楚, 小象讲解员, 西瓜, 小象站在西瓜上, 镜头推近瓜脐和纹路, 轻拍西瓜, 活泼, 挑西瓜看纹路清晰、瓜脐小，轻拍声音清脆，通常更稳。"
+      }
+    },
+    {
+      "id": "save_video",
+      "type": "Save Video",
+      "inputs": {
+        "filename": "assets/videos/ep01_s05_video.mp4"
+      }
+    }
+  ],
+  "meta": {
+    "job_id": "ep01_s05_video",
+    "template": "image_to_video",
+    "provider": "model_gateway",
+    "model_profile": "cheap-test",
+    "model": "happyhorse-1.1-i2v",
+    "request_style": "responses",
+    "endpoint": "/responses",
+    "result_endpoint": "/responses/{id}",
+    "generation_options": {}
+  }
+}
